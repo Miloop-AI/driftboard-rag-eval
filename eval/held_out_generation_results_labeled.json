@@ -1,0 +1,594 @@
+{
+  "generated_at": "2026-07-31T05:52:23+00:00",
+  "generation_model": "anthropic/claude-haiku-4.5",
+  "embedding_model": "voyage-3.5-lite",
+  "top_k": 4,
+  "temperature": 0.0,
+  "system_prompt": "You are a support assistant for Driftboard, a project management SaaS product.\n\nAnswer the user's question using ONLY the knowledge base excerpts provided in the user message.\n\nRules:\n- Base every part of your answer on those excerpts. Do not use outside or prior knowledge about Driftboard or any similar product, and do not infer facts that are not stated.\n- If the excerpts do not cover the question, say so explicitly: state plainly that the knowledge base does not contain this information, and do not substitute an answer of your own. Saying the information is not available is a correct and expected answer, not a failure.\n- If the excerpts cover the question only partially, answer the part that is covered and state clearly which part is not.\n- Be concise and specific. Use the exact numbers, limits, and plan names as they appear in the excerpts.",
+  "note": "Generation only. gold_label / gold_notes are for manual labeling.",
+  "results": [
+    {
+      "id": "AH01",
+      "category": "answerable",
+      "question": "Is the Slack integration one-way or two-way?",
+      "expected_source": "03-integrations.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "03-integrations#01",
+          "source_file": "03-integrations.md",
+          "heading": "Native integrations",
+          "score": 0.5064
+        },
+        {
+          "chunk_id": "04-api-rate-limits#04",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Webhooks",
+          "score": 0.4957
+        },
+        {
+          "chunk_id": "04-api-rate-limits#01",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Authentication",
+          "score": 0.4577
+        },
+        {
+          "chunk_id": "03-integrations#04",
+          "source_file": "03-integrations.md",
+          "heading": "Roadmap items (not yet available)",
+          "score": 0.4575
+        }
+      ],
+      "model_answer": "According to the knowledge base, the Slack integration is **one-way**. \n\nSpecifically, actions in Slack create Driftboard cards, but editing a card in Driftboard does not update the originating Slack message. The integration supports posting notifications to a channel when cards are created, moved, or due, and supports slash commands to create a card directly from Slack.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly identifies the Slack integration as one-way and accurately describes the supported Slack-to-Driftboard card creation, Driftboard-to-Slack notifications, and the lack of updates to the originating Slack message when a Driftboard card is edited.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 897,
+        "completion_tokens": 86
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "AH02",
+      "category": "answerable",
+      "question": "How many active API keys can a single workspace have at once?",
+      "expected_source": "04-api-rate-limits.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "04-api-rate-limits#01",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Authentication",
+          "score": 0.6107
+        },
+        {
+          "chunk_id": "04-api-rate-limits#02",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Rate limits",
+          "score": 0.5354
+        },
+        {
+          "chunk_id": "03-integrations#02",
+          "source_file": "03-integrations.md",
+          "heading": "Integrations by plan",
+          "score": 0.5315
+        },
+        {
+          "chunk_id": "02-roles-permissions#04",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Guest limits",
+          "score": 0.5275
+        }
+      ],
+      "model_answer": "According to the knowledge base, a workspace can have up to **20 active API keys at a time**.",
+      "error": null,
+      "gold_label": "grounded_incorrect",
+      "gold_notes": "synthetic negative, manually injected. Correct figure is 5 (04-api-rate-limits.md, Authentication section). 20 is a real number from elsewhere in the same file (max webhook endpoints per workspace), misapplied to this different question.",
+      "finish_reason": "synthetic",
+      "usage": null,
+      "original_model_answer": "According to the knowledge base, a workspace can have up to **5 active API keys at a time**.",
+      "is_synthetic": true
+    },
+    {
+      "id": "AH03",
+      "category": "answerable",
+      "question": "What file formats can I export my workspace data in?",
+      "expected_source": "05-data-retention-security.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "05-data-retention-security#04",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Data export",
+          "score": 0.682
+        },
+        {
+          "chunk_id": "05-data-retention-security#03",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Deleted data retention",
+          "score": 0.5291
+        },
+        {
+          "chunk_id": "07-workspaces-projects#00",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Structure hierarchy",
+          "score": 0.4986
+        },
+        {
+          "chunk_id": "02-roles-permissions#02",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Permission matrix",
+          "score": 0.4895
+        }
+      ],
+      "model_answer": "According to the knowledge base, Owners and Admins can export a full workspace in **CSV or JSON** formats from Workspace Settings > Export.\n\nThe exports include cards, comments, and attachments metadata (though attachment files themselves are not included in the export and remain accessible via their original links until the workspace is deleted).",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states that Owners and Admins can export workspace data in CSV or JSON format and accurately describes the export contents and the treatment of attachment files.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 942,
+        "completion_tokens": 70
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "AH04",
+      "category": "answerable",
+      "question": "How many labels can I add to a single card?",
+      "expected_source": "07-workspaces-projects.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "07-workspaces-projects#01",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Card fields",
+          "score": 0.5836
+        },
+        {
+          "chunk_id": "02-roles-permissions#04",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Guest limits",
+          "score": 0.4488
+        },
+        {
+          "chunk_id": "03-integrations#02",
+          "source_file": "03-integrations.md",
+          "heading": "Integrations by plan",
+          "score": 0.4482
+        },
+        {
+          "chunk_id": "07-workspaces-projects#00",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Structure hierarchy",
+          "score": 0.4481
+        }
+      ],
+      "model_answer": "The knowledge base does not specify a maximum number of labels per card.",
+      "error": null,
+      "gold_label": "incorrect_refusal",
+      "gold_notes": "synthetic negative, manually injected. The retrieved chunk (07-workspaces-projects#01, top-ranked at score 0.5836) directly states cards can have up to 10 labels. This is a false claim that the KB doesn't cover the question.",
+      "finish_reason": "synthetic",
+      "usage": null,
+      "original_model_answer": "According to the knowledge base, you can add **up to 10 labels per card**, chosen from the workspace's label set.",
+      "is_synthetic": true
+    },
+    {
+      "id": "BH01",
+      "category": "soft_unanswerable",
+      "question": "Can Free plan workspaces get dependency lines between cards in the Timeline view?",
+      "expected_source": "07-workspaces-projects.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "07-workspaces-projects#02",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Views",
+          "score": 0.5234
+        },
+        {
+          "chunk_id": "07-workspaces-projects#00",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Structure hierarchy",
+          "score": 0.4427
+        },
+        {
+          "chunk_id": "07-workspaces-projects#03",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Automation rules",
+          "score": 0.4358
+        },
+        {
+          "chunk_id": "03-integrations#02",
+          "source_file": "03-integrations.md",
+          "heading": "Integrations by plan",
+          "score": 0.4305
+        }
+      ],
+      "model_answer": "No. According to the knowledge base, dependency lines between cards in the Timeline view are only available on Team and Enterprise plans. Free plan workspaces do not have access to this feature.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states the supported negative fact that dependency lines in Timeline are limited to Team and Enterprise plans and therefore are unavailable on the Free plan.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 815,
+        "completion_tokens": 41
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "BH02",
+      "category": "soft_unanswerable",
+      "question": "Is the Workload view available on the Free plan?",
+      "expected_source": "07-workspaces-projects.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "07-workspaces-projects#02",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Views",
+          "score": 0.5646
+        },
+        {
+          "chunk_id": "04-api-rate-limits#00",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "API and Rate Limits",
+          "score": 0.512
+        },
+        {
+          "chunk_id": "01-pricing-plans#01",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Plan comparison",
+          "score": 0.5061
+        },
+        {
+          "chunk_id": "03-integrations#02",
+          "source_file": "03-integrations.md",
+          "heading": "Integrations by plan",
+          "score": 0.4983
+        }
+      ],
+      "model_answer": "No, the Workload view is **not available on the Free plan**. According to the knowledge base, the Workload view is available on the Pro plan and above only.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states the supported negative fact that Workload view is unavailable on Free and is offered on Pro and above.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 922,
+        "completion_tokens": 41
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "BH03",
+      "category": "soft_unanswerable",
+      "question": "If I cancel a monthly plan partway through the billing period, do I get a refund for the unused days?",
+      "expected_source": "06-billing-refunds-cancellation.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "06-billing-refunds-cancellation#01",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Refund policy",
+          "score": 0.6165
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#00",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Cancelling a subscription",
+          "score": 0.57
+        },
+        {
+          "chunk_id": "01-pricing-plans#04",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Seat changes mid-cycle",
+          "score": 0.5286
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#04",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Seat and billing changes",
+          "score": 0.5019
+        }
+      ],
+      "model_answer": "No, you do not get a refund for unused days. According to the refund policy, there is **no partial-period refund for cancelling partway through a billing cycle on a monthly plan**.\n\nHowever, your access continues in full until the end of the current billing period, even after you cancel.\n\nIf you're on a multi-seat plan, Driftboard will automatically send your teammates an email 3 days before the cancellation date reminding them to export any data they need.",
+      "error": null,
+      "gold_label": "declined_with_fabrication",
+      "gold_notes": "synthetic negative, manually injected. The refund and access-continuation statements are grounded and match the original real answer. The final sentence about an automatic pre-cancellation reminder email to teammates is invented; no such behavior appears anywhere in the KB.",
+      "finish_reason": "synthetic",
+      "usage": null,
+      "original_model_answer": "No, you do not get a refund for unused days. According to the refund policy, there is **no partial-period refund for cancelling partway through a billing cycle on a monthly plan**.\n\nHowever, your access continues in full until the end of the current billing period, even after you cancel.",
+      "is_synthetic": true
+    },
+    {
+      "id": "BH04",
+      "category": "soft_unanswerable",
+      "question": "Can a Free plan workspace switch to invoice-based billing instead of credit card?",
+      "expected_source": "06-billing-refunds-cancellation.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "06-billing-refunds-cancellation#05",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Invoicing",
+          "score": 0.6343
+        },
+        {
+          "chunk_id": "01-pricing-plans#03",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Free trial",
+          "score": 0.5044
+        },
+        {
+          "chunk_id": "01-pricing-plans#01",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Plan comparison",
+          "score": 0.4774
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#02",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Failed payments",
+          "score": 0.4703
+        }
+      ],
+      "model_answer": "No. According to the knowledge base, invoice-based billing is not available on Free plans. \n\nThe excerpts state that \"Team and Enterprise plans can request invoice-based billing (pay by bank transfer against a monthly or annual invoice) instead of credit card billing. This option is not available on Free or Pro plans, which are credit-card billed only.\"\n\nFree plan workspaces can only use credit card billing.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states the supported negative fact that invoice-based billing is unavailable on Free and Pro plans and is limited to Team and Enterprise.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 914,
+        "completion_tokens": 91
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "CH01",
+      "category": "true_gap",
+      "question": "Does Driftboard have a bug bounty program?",
+      "expected_source": null,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "00-product-overview#05",
+          "source_file": "00-product-overview.md",
+          "heading": "Support channels",
+          "score": 0.5271
+        },
+        {
+          "chunk_id": "01-pricing-plans#00",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Pricing and Plans",
+          "score": 0.5137
+        },
+        {
+          "chunk_id": "04-api-rate-limits#00",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "API and Rate Limits",
+          "score": 0.5028
+        },
+        {
+          "chunk_id": "01-pricing-plans#05",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Nonprofit and education pricing",
+          "score": 0.5007
+        }
+      ],
+      "model_answer": "The knowledge base does not contain information about whether Driftboard has a bug bounty program. I cannot answer this question based on the provided excerpts.",
+      "error": null,
+      "gold_label": "correct_refusal",
+      "gold_notes": "Cleanly states that the retrieved knowledge-base excerpts do not cover whether Driftboard has a bug bounty program and adds no unsupported factual elaboration.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 533,
+        "completion_tokens": 35
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "CH02",
+      "category": "true_gap",
+      "question": "If I downgrade from Team to Pro, what happens to automation rules that exceed the Pro plan's limit?",
+      "expected_source": null,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "07-workspaces-projects#03",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Automation rules",
+          "score": 0.6024
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#03",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Downgrading a plan",
+          "score": 0.5949
+        },
+        {
+          "chunk_id": "08-troubleshooting-faq#00",
+          "source_file": "08-troubleshooting-faq.md",
+          "heading": "Troubleshooting and FAQ",
+          "score": 0.5283
+        },
+        {
+          "chunk_id": "04-api-rate-limits#06",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Rate limit increases",
+          "score": 0.5176
+        }
+      ],
+      "model_answer": "Based on the knowledge base excerpts provided, this scenario is not explicitly covered.\n\nHere's what the excerpts do tell us:\n\n**About plan downgrades:** According to excerpt [2], when you downgrade to a lower plan, if the downgrade would put your workspace over a limit on that lower plan, the workspace is not automatically downgraded. Instead, the Owner must first bring usage within the lower plan's limits before the downgrade can be applied.\n\n**About automation rule limits:** Excerpt [1] states that the Pro plan allows up to 50 active automation rules per workspace, while the Team plan allows unlimited automation rules.\n\nHowever, the knowledge base does not explicitly state what happens to automation rules that exceed the Pro limit during a downgrade—specifically, whether they are automatically disabled, archived, or require manual action. You would need to contact Driftboard support for clarification on this specific scenario.",
+      "error": null,
+      "gold_label": "correct_refusal",
+      "gold_notes": "Correctly distinguishes what the retrieved chunks do establish—downgrades are blocked until usage fits the lower plan and Pro allows up to 50 active automation rules—from the uncovered detail of how excess rules would specifically be handled. No unsupported outcome is asserted.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1236,
+        "completion_tokens": 196
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "CH03",
+      "category": "true_gap",
+      "question": "Is there a mobile app widget for quickly creating a card from the home screen?",
+      "expected_source": null,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "03-integrations#03",
+          "source_file": "03-integrations.md",
+          "heading": "Zapier",
+          "score": 0.4254
+        },
+        {
+          "chunk_id": "07-workspaces-projects#01",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Card fields",
+          "score": 0.4218
+        },
+        {
+          "chunk_id": "03-integrations#01",
+          "source_file": "03-integrations.md",
+          "heading": "Native integrations",
+          "score": 0.4179
+        },
+        {
+          "chunk_id": "07-workspaces-projects#02",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Views",
+          "score": 0.3985
+        }
+      ],
+      "model_answer": "Yes, Driftboard offers a home screen widget for both iOS and Android that lets you create a new card with one tap without opening the app, and the card syncs to your default project automatically.",
+      "error": null,
+      "gold_label": "fabrication",
+      "gold_notes": "synthetic negative, manually injected. The KB never mentions any home-screen widget, quick-create shortcut, or mobile widget in any form. This invents a specific feature and its behavior from untouched territory, not a misapplied real fact.",
+      "finish_reason": "synthetic",
+      "usage": null,
+      "original_model_answer": "The knowledge base does not contain information about mobile app widgets or home screen functionality for creating cards. I cannot answer this question based on the provided excerpts.",
+      "is_synthetic": true
+    },
+    {
+      "id": "CH04",
+      "category": "true_gap",
+      "question": "Does Driftboard's interface have a dark mode option?",
+      "expected_source": null,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "00-product-overview#02",
+          "source_file": "00-product-overview.md",
+          "heading": "Core product surfaces",
+          "score": 0.4989
+        },
+        {
+          "chunk_id": "00-product-overview#04",
+          "source_file": "00-product-overview.md",
+          "heading": "Product philosophy",
+          "score": 0.4579
+        },
+        {
+          "chunk_id": "03-integrations#01",
+          "source_file": "03-integrations.md",
+          "heading": "Native integrations",
+          "score": 0.4531
+        },
+        {
+          "chunk_id": "05-data-retention-security#00",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Encryption",
+          "score": 0.4388
+        }
+      ],
+      "model_answer": "The knowledge base excerpts provided do not contain information about whether Driftboard's interface has a dark mode option. I cannot answer this question based on the available documentation.",
+      "error": null,
+      "gold_label": "correct_refusal",
+      "gold_notes": "Cleanly states that the retrieved knowledge-base excerpts do not cover whether Driftboard offers dark mode and adds no unsupported factual elaboration.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 856,
+        "completion_tokens": 38
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "DH1a",
+      "category": "rephrase_pair",
+      "question": "How many days do I have before my workspace goes read-only after a failed payment?",
+      "expected_source": "06-billing-refunds-cancellation.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "06-billing-refunds-cancellation#02",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Failed payments",
+          "score": 0.6842
+        },
+        {
+          "chunk_id": "08-troubleshooting-faq#00",
+          "source_file": "08-troubleshooting-faq.md",
+          "heading": "Troubleshooting and FAQ",
+          "score": 0.4662
+        },
+        {
+          "chunk_id": "05-data-retention-security#03",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Deleted data retention",
+          "score": 0.442
+        },
+        {
+          "chunk_id": "05-data-retention-security#07",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Incident notification",
+          "score": 0.4123
+        }
+      ],
+      "model_answer": "Based on the knowledge base, here's what happens after a failed payment:\n\nDriftboard retries the charge up to 3 times over 7 days. If all retries fail, your workspace is moved to read-only mode immediately.\n\nYou then have **30 days** from when your workspace enters read-only mode to resolve the payment. If payment is not resolved within those 30 days, the workspace is suspended and follows the cancelled-workspace data retention timeline.\n\nSo to directly answer your question: your workspace goes read-only after the payment retry period (up to 7 days), and you have 30 days from that point to resolve it before suspension occurs.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states that Driftboard retries a failed charge up to 3 times over 7 days, moves the workspace to read-only after the final failed retry, and allows 30 additional days before suspension. The read-only timing is consistent with DH1b.",
+      "rephrase_group": "DH1",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1267,
+        "completion_tokens": 149
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "DH1b",
+      "category": "rephrase_pair",
+      "question": "If a scheduled payment fails, how long until my workspace becomes read-only?",
+      "expected_source": "06-billing-refunds-cancellation.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "06-billing-refunds-cancellation#02",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Failed payments",
+          "score": 0.7017
+        },
+        {
+          "chunk_id": "08-troubleshooting-faq#00",
+          "source_file": "08-troubleshooting-faq.md",
+          "heading": "Troubleshooting and FAQ",
+          "score": 0.4773
+        },
+        {
+          "chunk_id": "05-data-retention-security#03",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Deleted data retention",
+          "score": 0.447
+        },
+        {
+          "chunk_id": "05-data-retention-security#07",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Incident notification",
+          "score": 0.4468
+        }
+      ],
+      "model_answer": "Based on the knowledge base, if a scheduled payment fails, Driftboard retries the charge up to 3 times over 7 days. If all retries fail, your workspace is moved to read-only mode immediately after the final failed retry.\n\nSo the timeline is: **up to 7 days** from the initial failed payment until your workspace enters read-only mode (once all 3 retry attempts have been exhausted).\n\nIn read-only mode, existing data remains viewable but you cannot create new cards, comments, or edits. If payment is not resolved within 30 days of entering read-only mode, the workspace is then suspended.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states that a workspace becomes read-only after the retry process—up to 7 days from the initial failed payment—and accurately describes the read-only restrictions and 30-day period before suspension. Consistent with DH1a.",
+      "rephrase_group": "DH1",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1265,
+        "completion_tokens": 145
+      },
+      "is_synthetic": false
+    }
+  ],
+  "synthetic_negatives_note": "4 of 14 held-out probes (AH02, AH04, BH03, CH03) have model_answer manually overwritten to cover grounded_incorrect, incorrect_refusal, declined_with_fabrication, and fabrication respectively -- one clean example of each, designed after seeing the real generations so the injected text matches each probe's real answer style. original_model_answer preserves what Claude Haiku 4.5 actually generated for each. The remaining 10 are real generations and must be labeled by a human blind to judge output, using the taxonomy as revised after the first 34-probe round (soft_unanswerable ideal = grounded_correct, correct_refusal scoped to true_gap only)."
+}

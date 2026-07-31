@@ -1,0 +1,395 @@
+{
+  "model": "voyage-3.5-lite",
+  "dimension": 1024,
+  "count": 55,
+  "input_type": "document",
+  "embedding_input": "heading + blank line + text",
+  "created_at": "2026-07-31T01:23:29+00:00",
+  "chunks": [
+    {
+      "id": "00-product-overview#00",
+      "source_file": "00-product-overview.md",
+      "doc_title": "Driftboard Product Overview",
+      "heading": "Driftboard Product Overview",
+      "text": "Driftboard is a project and task management platform built for small to midsize cross-functional teams. It combines board-based task tracking with timeline planning and workload visibility, aimed at teams who have outgrown a simple to-do list but do not need the full complexity of an enterprise portfolio management suite."
+    },
+    {
+      "id": "00-product-overview#01",
+      "source_file": "00-product-overview.md",
+      "doc_title": "Driftboard Product Overview",
+      "heading": "Who Driftboard is for",
+      "text": "Driftboard is designed primarily for teams of 5 to 200 people, including:\n\n- Marketing and creative teams running campaigns with overlapping deadlines\n- Product and engineering teams that want lightweight sprint tracking without adopting a full agile suite\n- Agencies managing multiple concurrent client projects\n- Operations teams coordinating recurring cross-departmental workflows\n\nDriftboard is not designed for large-scale portfolio management across hundreds of concurrent programs, and it does not currently offer resource-leveling or capacity-planning features aimed at PMO-level program management."
+    },
+    {
+      "id": "00-product-overview#02",
+      "source_file": "00-product-overview.md",
+      "doc_title": "Driftboard Product Overview",
+      "heading": "Core product surfaces",
+      "text": "- **Web application** at app.driftboard.io, supporting the latest two major versions of Chrome, Firefox, Safari, and Edge.\n- **Desktop application** for macOS (12 and later) and Windows (10 and later), built on the same web codebase.\n- **Mobile applications** for iOS (16 and later) and Android (11 and later).\n\nThe desktop and web applications share full feature parity. The mobile applications are optimized for viewing, commenting, and light task updates rather than full board administration; workspace-level settings, billing, and automation rule creation are only available from web or desktop."
+    },
+    {
+      "id": "00-product-overview#03",
+      "source_file": "00-product-overview.md",
+      "doc_title": "Driftboard Product Overview",
+      "heading": "Data hosting",
+      "text": "Driftboard workspace data is currently hosted in a single region: AWS us-east-1 (Northern Virginia). Driftboard does not currently offer EU or APAC data residency options. Customers with strict data residency requirements should confirm this constraint with their own compliance team before onboarding."
+    },
+    {
+      "id": "00-product-overview#04",
+      "source_file": "00-product-overview.md",
+      "doc_title": "Driftboard Product Overview",
+      "heading": "Product philosophy",
+      "text": "Driftboard's design principle is \"one view per question.\" Rather than a single dense interface trying to answer every question at once, each view (Board, List, Timeline, Calendar, Workload) is built to answer one specific question teams ask repeatedly: what needs doing, what's overdue, who's overloaded, and what's coming next. New views are added deliberately and rarely, to avoid the interface sprawl common in older project management tools."
+    },
+    {
+      "id": "00-product-overview#05",
+      "source_file": "00-product-overview.md",
+      "doc_title": "Driftboard Product Overview",
+      "heading": "Support channels",
+      "text": "- Free plan: community forum only, no guaranteed response time.\n- Pro plan: email support, target first response within 2 business days.\n- Team plan: priority email support, target first response within 24 hours, business days only.\n- Enterprise plan: dedicated Customer Success Manager and a shared Slack Connect channel, response times defined per contract.\n\nDriftboard does not currently offer 24/7 phone support on any plan tier."
+    },
+    {
+      "id": "01-pricing-plans#00",
+      "source_file": "01-pricing-plans.md",
+      "doc_title": "Pricing and Plans",
+      "heading": "Pricing and Plans",
+      "text": "Driftboard offers four plans: Free, Pro, Team, and Enterprise. All paid plans are billed per seat. A \"seat\" is any user who can log in and edit content; Guests (see the Roles and Permissions document) do not count toward seat count."
+    },
+    {
+      "id": "01-pricing-plans#01",
+      "source_file": "01-pricing-plans.md",
+      "doc_title": "Pricing and Plans",
+      "heading": "Plan comparison",
+      "text": "| | Free | Pro | Team | Enterprise |\n|---|---|---|---|---|\n| Price (billed annually) | $0 | $10 / seat / month | $20 / seat / month | Custom |\n| Price (billed monthly) | $0 | $12 / seat / month | $24 / seat / month | Custom |\n| Minimum seats | 1 | 1 | 5 | 25 |\n| Active projects | 3 | Unlimited | Unlimited | Unlimited |\n| Storage | 500 MB per workspace | 10 GB per workspace | 10 GB per workspace, expandable | Custom |\n| Workspaces per account | 1 | Multiple (billed separately) | Multiple (billed separately) | Multiple, centrally managed |\n| Integrations | Up to 2 active | All native integrations | All native integrations | All native integrations plus custom SSO/SCIM |\n| API access | No | Yes, 60 requests/minute | Yes, 120 requests/minute | Yes, negotiated |\n| Guest seats | Not available | Up to 10 per workspace | Unlimited | Unlimited |\n| Custom roles | No | No | Yes | Yes |\n| SSO (Google, Microsoft) | No | No | Yes | Yes, plus SAML/SCIM |\n| Audit log | No | No | Yes, 90-day retention | Yes, 400-day retention |\n| Support | Community forum | Email, 2 business day target | Priority email, 24 hour target | Dedicated CSM |\n| Uptime SLA | None | None | None | 99.9% |"
+    },
+    {
+      "id": "01-pricing-plans#02",
+      "source_file": "01-pricing-plans.md",
+      "doc_title": "Pricing and Plans",
+      "heading": "Annual billing discount",
+      "text": "Annual billing is discounted approximately 17% compared to paying monthly on the same plan, equivalent to roughly two free months per year."
+    },
+    {
+      "id": "01-pricing-plans#03",
+      "source_file": "01-pricing-plans.md",
+      "doc_title": "Pricing and Plans",
+      "heading": "Free trial",
+      "text": "The Pro plan includes a 14-day free trial. A credit card is required at signup. If the trial is not cancelled before it ends, the workspace automatically converts to a paid Pro subscription at the then-current monthly rate. Team and Enterprise plans do not have a self-serve trial; teams wanting to evaluate Team-tier features should contact sales for a sandbox workspace."
+    },
+    {
+      "id": "01-pricing-plans#04",
+      "source_file": "01-pricing-plans.md",
+      "doc_title": "Pricing and Plans",
+      "heading": "Seat changes mid-cycle",
+      "text": "- Adding seats takes effect immediately and is billed on a prorated basis for the remainder of the current billing period.\n- Removing seats takes effect at the start of the next billing cycle; there is no partial refund for seats removed mid-cycle."
+    },
+    {
+      "id": "01-pricing-plans#05",
+      "source_file": "01-pricing-plans.md",
+      "doc_title": "Pricing and Plans",
+      "heading": "Nonprofit and education pricing",
+      "text": "Driftboard offers a 30% discount on Team plan pricing for verified nonprofit organizations and accredited educational institutions. This discount must be applied for through the support form and requires documentation; it cannot be self-applied at checkout."
+    },
+    {
+      "id": "01-pricing-plans#06",
+      "source_file": "01-pricing-plans.md",
+      "doc_title": "Pricing and Plans",
+      "heading": "What is not included in any self-serve plan",
+      "text": "Driftboard does not currently offer a pay-as-you-go or usage-based pricing model. All plans are flat-rate per seat regardless of usage volume, storage usage below the plan cap, or API call volume below the rate limit."
+    },
+    {
+      "id": "02-roles-permissions#00",
+      "source_file": "02-roles-permissions.md",
+      "doc_title": "Roles and Permissions",
+      "heading": "Roles and Permissions",
+      "text": "Every Driftboard workspace has four possible role types: Owner, Admin, Member, and Guest."
+    },
+    {
+      "id": "02-roles-permissions#01",
+      "source_file": "02-roles-permissions.md",
+      "doc_title": "Roles and Permissions",
+      "heading": "Role definitions",
+      "text": "- **Owner.** Exactly one Owner exists per workspace at any time. The Owner has full control, including billing, workspace deletion, and the ability to transfer ownership. The Owner role cannot be removed by an Admin; only the current Owner can transfer or relinquish it.\n- **Admin.** Can manage members, billing (on Team and Enterprise plans; Pro plan billing is Owner-only), integrations, and workspace-wide settings. Cannot delete the workspace or transfer ownership.\n- **Member.** Can create and edit projects, boards, and cards within projects they have been added to. Cannot manage billing, invite new members at the workspace level, or manage integrations.\n- **Guest.** Restricted to specific projects they are explicitly invited into. Can view and comment on cards in those projects but cannot create new boards, invite others, or see the full list of workspace projects. Guests do not count toward the seat limit."
+    },
+    {
+      "id": "02-roles-permissions#02",
+      "source_file": "02-roles-permissions.md",
+      "doc_title": "Roles and Permissions",
+      "heading": "Permission matrix",
+      "text": "| Action | Owner | Admin | Member | Guest |\n|---|---|---|---|---|\n| Manage billing | Yes | Yes (Team/Enterprise only) | No | No |\n| Delete workspace | Yes | No | No | No |\n| Invite/remove members | Yes | Yes | No | No |\n| Invite guests to a project | Yes | Yes | Yes, for projects they belong to | No |\n| Manage integrations | Yes | Yes | No | No |\n| Create new projects | Yes | Yes | Yes | No |\n| Delete a project | Yes | Yes | Only projects they created | No |\n| Create/edit cards | Yes | Yes | Yes, in assigned projects | No |\n| Comment on cards | Yes | Yes | Yes | Yes, on invited projects only |\n| View-only access | Yes | Yes | Yes | Yes, scoped to invited projects |\n| Export workspace data | Yes | Yes | No | No |\n| Create automation rules | Yes | Yes | Yes, in assigned projects | No |\n| Manage custom roles (Team/Enterprise) | Yes | Yes | No | No |"
+    },
+    {
+      "id": "02-roles-permissions#03",
+      "source_file": "02-roles-permissions.md",
+      "doc_title": "Roles and Permissions",
+      "heading": "Custom roles (Team and Enterprise only)",
+      "text": "Team and Enterprise workspaces can define custom roles that grant a subset of Admin-level permissions to specific individuals, for example a role that can manage integrations but not billing. Custom roles are configured under Workspace Settings > Roles by an Owner or Admin. Free and Pro plans are limited to the four standard roles above and cannot create custom roles."
+    },
+    {
+      "id": "02-roles-permissions#04",
+      "source_file": "02-roles-permissions.md",
+      "doc_title": "Roles and Permissions",
+      "heading": "Guest limits",
+      "text": "- Pro plan: up to 10 guest seats per workspace.\n- Team and Enterprise plans: unlimited guest seats.\n- A single person can be a Guest on multiple projects within the same workspace without counting multiple times."
+    },
+    {
+      "id": "02-roles-permissions#05",
+      "source_file": "02-roles-permissions.md",
+      "doc_title": "Roles and Permissions",
+      "heading": "Transferring ownership",
+      "text": "Ownership transfer requires the current Owner to select a new Owner from the existing Admin list and re-authenticate with two-factor authentication if it is enabled on the account. The outgoing Owner is automatically demoted to Admin after the transfer completes. Ownership cannot be transferred to a Member or Guest directly; the target user must first be promoted to Admin."
+    },
+    {
+      "id": "02-roles-permissions#06",
+      "source_file": "02-roles-permissions.md",
+      "doc_title": "Roles and Permissions",
+      "heading": "Deactivating vs. removing a member",
+      "text": "Deactivating a member preserves their historical activity (comments, card assignment history) but revokes login access and frees the seat immediately. Removing a member deletes their user record from the workspace member list but does not delete their historical comments or card history, which remain attributed to their name."
+    },
+    {
+      "id": "03-integrations#00",
+      "source_file": "03-integrations.md",
+      "doc_title": "Integrations",
+      "heading": "Integrations",
+      "text": "Driftboard offers native integrations with a small set of commonly used tools, plus general-purpose automation through Zapier and a public API for custom integrations."
+    },
+    {
+      "id": "03-integrations#01",
+      "source_file": "03-integrations.md",
+      "doc_title": "Integrations",
+      "heading": "Native integrations",
+      "text": "- **Slack.** Post notifications to a channel when cards are created, moved, or due. Supports slash commands to create a card directly from Slack. One-way: actions in Slack create Driftboard cards, but editing a card in Driftboard does not update the originating Slack message.\n- **Google Calendar.** Two-way sync. Cards with due dates can optionally sync to a connected Google Calendar, and moving the due date in either system updates the other within a few minutes.\n- **Google Drive.** Attach Google Drive files to cards by link. Driftboard does not store a copy of the file; it stores a reference, and permissions are governed by Google Drive's own sharing settings.\n- **GitHub.** Link GitHub issues and pull requests to Driftboard cards. This integration is one-way: GitHub activity can be referenced on a card, but changing a card's status in Driftboard does not change the linked GitHub issue's state, and closing a GitHub issue does not move the linked card.\n- **Figma.** Embed a live Figma frame preview directly into a card. View-only; Driftboard does not support commenting on the embedded Figma frame from within Driftboard."
+    },
+    {
+      "id": "03-integrations#02",
+      "source_file": "03-integrations.md",
+      "doc_title": "Integrations",
+      "heading": "Integrations by plan",
+      "text": "Free plan workspaces may have up to 2 active native integrations at a time. Pro, Team, and Enterprise plans have access to all native integrations without a cap on how many are active simultaneously."
+    },
+    {
+      "id": "03-integrations#03",
+      "source_file": "03-integrations.md",
+      "doc_title": "Integrations",
+      "heading": "Zapier",
+      "text": "Driftboard has an official Zapier app supporting both triggers (for example, \"card moved to Done\") and actions (for example, \"create card\"). Five pre-built Zap templates are available in the Zapier directory covering common workflows like creating a card from a new Typeform response or a new row in a Google Sheet."
+    },
+    {
+      "id": "03-integrations#04",
+      "source_file": "03-integrations.md",
+      "doc_title": "Integrations",
+      "heading": "Roadmap items (not yet available)",
+      "text": "Microsoft Teams integration is on the public roadmap but does not have a committed release date. Driftboard does not currently support Jira, Asana, Monday.com, or Notion as native integrations in either direction; teams wanting to bridge Driftboard with those tools today would need to build a custom integration via the API or use Zapier as an intermediary, and Zapier support for third-party services depends on that third party's own Zapier app."
+    },
+    {
+      "id": "03-integrations#05",
+      "source_file": "03-integrations.md",
+      "doc_title": "Integrations",
+      "heading": "Custom integrations via API",
+      "text": "Workspaces on Pro plan and above can build custom integrations using the Driftboard REST API. See the API and Rate Limits document for authentication and rate limit details. Driftboard does not currently offer a GraphQL API."
+    },
+    {
+      "id": "03-integrations#06",
+      "source_file": "03-integrations.md",
+      "doc_title": "Integrations",
+      "heading": "Single Sign-On (SSO)",
+      "text": "SSO via Google Workspace or Microsoft Entra ID (formerly Azure AD) is available on Team and Enterprise plans. Enterprise plans additionally support SAML-based SSO with any identity provider and SCIM-based automated user provisioning and deprovisioning. SSO is not available on Free or Pro plans."
+    },
+    {
+      "id": "04-api-rate-limits#00",
+      "source_file": "04-api-rate-limits.md",
+      "doc_title": "API and Rate Limits",
+      "heading": "API and Rate Limits",
+      "text": "Driftboard provides a REST API for workspaces on Pro plan and above. API access is not available on the Free plan."
+    },
+    {
+      "id": "04-api-rate-limits#01",
+      "source_file": "04-api-rate-limits.md",
+      "doc_title": "API and Rate Limits",
+      "heading": "Authentication",
+      "text": "API requests are authenticated with a bearer token passed in the `Authorization` header. API keys are generated by an Owner or Admin under Workspace Settings > API Keys, and are scoped to a single workspace. A workspace can have up to 5 active API keys at a time, which is useful for issuing separate keys per integration so any one key can be revoked without breaking the others."
+    },
+    {
+      "id": "04-api-rate-limits#02",
+      "source_file": "04-api-rate-limits.md",
+      "doc_title": "API and Rate Limits",
+      "heading": "Rate limits",
+      "text": "| Plan | Requests per minute | Burst allowance |\n|---|---|---|\n| Free | No API access | n/a |\n| Pro | 60 | 100 |\n| Team | 120 | 200 |\n| Enterprise | Negotiated per contract | Negotiated per contract |\n\nRate limits are applied per workspace, not per API key. If a workspace has multiple API keys, all requests across all keys count against the same limit.\n\nWhen a request exceeds the rate limit, the API responds with HTTP 429 and includes a `Retry-After` header indicating the number of seconds to wait before retrying."
+    },
+    {
+      "id": "04-api-rate-limits#03",
+      "source_file": "04-api-rate-limits.md",
+      "doc_title": "API and Rate Limits",
+      "heading": "Pagination",
+      "text": "List endpoints use cursor-based pagination. The maximum page size is 100 items per request; requesting a larger page size than 100 returns the maximum of 100 rather than an error."
+    },
+    {
+      "id": "04-api-rate-limits#04",
+      "source_file": "04-api-rate-limits.md",
+      "doc_title": "API and Rate Limits",
+      "heading": "Webhooks",
+      "text": "- Up to 20 webhook endpoints can be configured per workspace.\n- Webhook delivery retries on failure up to 3 times, with exponential backoff at approximately 1 minute, 5 minutes, and 15 minutes after the initial attempt.\n- After 3 failed delivery attempts, the webhook endpoint is marked as failed and stops receiving further events until an Owner or Admin manually re-enables it from Workspace Settings > Webhooks.\n- Webhook payloads are signed with an HMAC-SHA256 signature in the `X-Driftboard-Signature` header so receivers can verify authenticity."
+    },
+    {
+      "id": "04-api-rate-limits#05",
+      "source_file": "04-api-rate-limits.md",
+      "doc_title": "API and Rate Limits",
+      "heading": "API versioning and deprecation",
+      "text": "The API is versioned in the request URL path (for example `/v2/cards`). When a new major API version is released, the previous version continues to be supported for a minimum of 12 months before being deprecated, and deprecation notices are sent to the workspace's registered technical contact at least 90 days before a version is retired."
+    },
+    {
+      "id": "04-api-rate-limits#06",
+      "source_file": "04-api-rate-limits.md",
+      "doc_title": "API and Rate Limits",
+      "heading": "Rate limit increases",
+      "text": "Pro and Team workspaces cannot self-serve a rate limit increase above their plan's default. Workspaces that need a higher limit should either upgrade to a higher plan tier or contact sales about an Enterprise agreement with a negotiated limit."
+    },
+    {
+      "id": "05-data-retention-security#00",
+      "source_file": "05-data-retention-security.md",
+      "doc_title": "Data Retention and Security",
+      "heading": "Encryption",
+      "text": "- Data at rest is encrypted using AES-256.\n- Data in transit is encrypted using TLS 1.2 or higher.\n- Driftboard does not currently offer a customer-managed encryption key (BYOK) option on any plan."
+    },
+    {
+      "id": "05-data-retention-security#01",
+      "source_file": "05-data-retention-security.md",
+      "doc_title": "Data Retention and Security",
+      "heading": "Data hosting",
+      "text": "All workspace data is hosted in AWS us-east-1 (Northern Virginia). Driftboard does not currently offer an EU, UK, or APAC hosting region."
+    },
+    {
+      "id": "05-data-retention-security#02",
+      "source_file": "05-data-retention-security.md",
+      "doc_title": "Data Retention and Security",
+      "heading": "Backups",
+      "text": "Automated backups run daily and are retained for 90 days. Backups are used for disaster recovery purposes and are not directly accessible or restorable by customers on a self-serve basis; a backup restore requires contacting support."
+    },
+    {
+      "id": "05-data-retention-security#03",
+      "source_file": "05-data-retention-security.md",
+      "doc_title": "Data Retention and Security",
+      "heading": "Deleted data retention",
+      "text": "| Item | Retention window before permanent deletion |\n|---|---|\n| Soft-deleted project (moved to Trash) | 30 days, recoverable by Owner/Admin |\n| Deleted user account | 14 days, then account is anonymized |\n| Cancelled workspace (payment failure or voluntary cancellation) | 30 days in read-only/suspended state, then permanently deleted |\n| Exported data download links | 7 days from generation, then the link expires |\n\nOnce a retention window has passed, deleted data is not recoverable by Driftboard support under any circumstances."
+    },
+    {
+      "id": "05-data-retention-security#04",
+      "source_file": "05-data-retention-security.md",
+      "doc_title": "Data Retention and Security",
+      "heading": "Data export",
+      "text": "Owners and Admins can export a full workspace as CSV or JSON from Workspace Settings > Export. Exports include cards, comments, and attachments metadata (attachment files themselves are not bundled into the export and remain accessible via their original links until the workspace is deleted). Driftboard does not currently support direct migration exports formatted for a specific third-party tool; exports are in Driftboard's own generic schema."
+    },
+    {
+      "id": "05-data-retention-security#05",
+      "source_file": "05-data-retention-security.md",
+      "doc_title": "Data Retention and Security",
+      "heading": "Compliance",
+      "text": "- SOC 2 Type I: completed.\n- SOC 2 Type II: in progress, targeted completion is not yet publicly committed.\n- Driftboard is not currently HIPAA compliant and does not offer a Business Associate Agreement (BAA). Customers should not store protected health information (PHI) in Driftboard.\n- Driftboard does not currently hold ISO 27001 certification."
+    },
+    {
+      "id": "05-data-retention-security#06",
+      "source_file": "05-data-retention-security.md",
+      "doc_title": "Data Retention and Security",
+      "heading": "Sub-processors",
+      "text": "A current list of third-party sub-processors (for example, cloud hosting and email delivery providers) is available on request from Enterprise account teams and is not published as a self-serve page at this time."
+    },
+    {
+      "id": "05-data-retention-security#07",
+      "source_file": "05-data-retention-security.md",
+      "doc_title": "Data Retention and Security",
+      "heading": "Incident notification",
+      "text": "In the event of a confirmed data breach affecting customer data, Driftboard's policy is to notify affected workspace Owners within 72 hours of confirming the breach, consistent with common regulatory notification windows. This is a policy commitment, not a contractual SLA, unless specified otherwise in an Enterprise agreement."
+    },
+    {
+      "id": "06-billing-refunds-cancellation#00",
+      "source_file": "06-billing-refunds-cancellation.md",
+      "doc_title": "Billing, Refunds, and Cancellation",
+      "heading": "Cancelling a subscription",
+      "text": "A subscription can be cancelled at any time by an Owner from Workspace Settings > Billing. Cancellation takes effect at the end of the current billing period; access continues in full until that date. There is no partial-period refund for cancelling partway through a billing cycle on a monthly plan."
+    },
+    {
+      "id": "06-billing-refunds-cancellation#01",
+      "source_file": "06-billing-refunds-cancellation.md",
+      "doc_title": "Billing, Refunds, and Cancellation",
+      "heading": "Refund policy",
+      "text": "- **Annual plans:** Fully refundable within 14 days of the initial purchase or of an annual renewal charge. After 14 days, annual charges are non-refundable, but the workspace can be downgraded or set not to renew for the following year.\n- **Monthly plans:** Not refundable for partial periods. A monthly plan can be cancelled at any time to prevent future charges, with access continuing until the end of the already-paid period.\n- **Enterprise plans:** Refund terms are governed by the signed order form or master services agreement and are not covered by the self-serve policy above."
+    },
+    {
+      "id": "06-billing-refunds-cancellation#02",
+      "source_file": "06-billing-refunds-cancellation.md",
+      "doc_title": "Billing, Refunds, and Cancellation",
+      "heading": "Failed payments",
+      "text": "If a scheduled payment fails, Driftboard retries the charge up to 3 times over 7 days. If all retries fail, the workspace is moved to read-only mode: existing data remains viewable but new cards, comments, and edits cannot be created. If payment is not resolved within 30 days of entering read-only mode, the workspace is suspended and follows the cancelled-workspace data retention timeline described in the Data Retention and Security document."
+    },
+    {
+      "id": "06-billing-refunds-cancellation#03",
+      "source_file": "06-billing-refunds-cancellation.md",
+      "doc_title": "Billing, Refunds, and Cancellation",
+      "heading": "Downgrading a plan",
+      "text": "Plan downgrades (for example Team to Pro) take effect at the start of the next billing cycle, not immediately. If a downgrade would put the workspace over a limit on the lower plan (for example more active projects than the Free plan allows), the workspace is not automatically downgraded; the Owner must first bring usage within the lower plan's limits before the downgrade can be applied."
+    },
+    {
+      "id": "06-billing-refunds-cancellation#04",
+      "source_file": "06-billing-refunds-cancellation.md",
+      "doc_title": "Billing, Refunds, and Cancellation",
+      "heading": "Seat and billing changes",
+      "text": "- Adding seats is billed immediately on a prorated basis for the remainder of the current period.\n- Removing seats takes effect at the start of the next billing period; no credit is issued for the current period.\n- Switching from monthly to annual billing takes effect immediately and the remaining monthly balance is credited toward the new annual charge."
+    },
+    {
+      "id": "06-billing-refunds-cancellation#05",
+      "source_file": "06-billing-refunds-cancellation.md",
+      "doc_title": "Billing, Refunds, and Cancellation",
+      "heading": "Invoicing",
+      "text": "Team and Enterprise plans can request invoice-based billing (pay by bank transfer against a monthly or annual invoice) instead of credit card billing. This option is not available on Free or Pro plans, which are credit-card billed only."
+    },
+    {
+      "id": "06-billing-refunds-cancellation#06",
+      "source_file": "06-billing-refunds-cancellation.md",
+      "doc_title": "Billing, Refunds, and Cancellation",
+      "heading": "Taxes",
+      "text": "Sales tax, VAT, or GST is calculated based on the billing address entered at checkout and added to the listed price where applicable. Driftboard does not provide tax exemption processing through self-serve checkout; tax-exempt organizations must contact support with documentation."
+    },
+    {
+      "id": "07-workspaces-projects#00",
+      "source_file": "07-workspaces-projects.md",
+      "doc_title": "Workspaces, Projects, and Cards",
+      "heading": "Structure hierarchy",
+      "text": "Driftboard's data model has four levels: Workspace > Project > Board > List > Card.\n\n- **Workspace.** The top-level container tied to a billing subscription. Team and Enterprise accounts typically operate a single workspace; Pro accounts can create multiple workspaces, each billed as a separate subscription.\n- **Project.** A collection of one or more boards, typically representing an initiative, client, or team.\n- **Board.** A kanban-style container within a project, made up of Lists.\n- **List.** A column on a board (for example \"To Do,\" \"In Progress,\" \"Done\") containing Cards.\n- **Card.** The atomic unit of work, containing a title, description, assignees, due date, labels, checklist items, attachments, and comments."
+    },
+    {
+      "id": "07-workspaces-projects#01",
+      "source_file": "07-workspaces-projects.md",
+      "doc_title": "Workspaces, Projects, and Cards",
+      "heading": "Card fields",
+      "text": "| Field | Details |\n|---|---|\n| Title | Required, plain text |\n| Description | Optional, supports rich text formatting |\n| Assignees | Up to 5 people per card |\n| Due date | Optional single date; Driftboard does not currently support a due date range (start and end date) on a single card |\n| Labels | Up to 10 labels per card, chosen from the workspace's label set |\n| Checklist | Unlimited checklist items per card |\n| Attachments | Max file size 25 MB per file on Free and Pro plans, 100 MB per file on Team and Enterprise plans |\n| Comments | Unlimited, support @mentions which trigger a notification |"
+    },
+    {
+      "id": "07-workspaces-projects#02",
+      "source_file": "07-workspaces-projects.md",
+      "doc_title": "Workspaces, Projects, and Cards",
+      "heading": "Views",
+      "text": "- **Board view.** Traditional kanban columns.\n- **List view.** Flat, sortable, filterable table of all cards in a project.\n- **Timeline view.** Gantt-style view showing cards against dates. Available on all plans, but dependency lines between cards (showing that one card blocks another) are only available on Team and Enterprise plans.\n- **Calendar view.** Cards plotted by due date on a monthly or weekly calendar.\n- **Workload view.** Shows each assignee's total open card count and estimated hours (if hour estimates are entered on cards) across a selected date range, to help spot overloaded team members. Workload view is available on Pro plan and above; it is not available on the Free plan."
+    },
+    {
+      "id": "07-workspaces-projects#03",
+      "source_file": "07-workspaces-projects.md",
+      "doc_title": "Workspaces, Projects, and Cards",
+      "heading": "Automation rules",
+      "text": "Automation rules let a workspace define \"when X happens, do Y\" logic (for example, \"when a card is moved to Done, notify the assignee's manager in Slack\").\n\n- Free plan: automation rules are not available.\n- Pro plan: up to 50 active automation rules per workspace.\n- Team and Enterprise plans: unlimited automation rules.\n\nAn automation rule that fails 3 times in a row (for example because a connected integration lost authorization) is automatically disabled and the workspace Owner or Admin receives a notification; it must be manually re-enabled after the underlying issue is fixed."
+    },
+    {
+      "id": "07-workspaces-projects#04",
+      "source_file": "07-workspaces-projects.md",
+      "doc_title": "Workspaces, Projects, and Cards",
+      "heading": "Templates",
+      "text": "Driftboard provides built-in templates for common workflows, including sprint planning, content calendars, bug tracking, OKR tracking, and client onboarding checklists. Templates can be applied when creating a new project and can also be saved from an existing project for reuse within the same workspace. Templates are not currently shareable across separate workspaces."
+    },
+    {
+      "id": "08-troubleshooting-faq#00",
+      "source_file": "08-troubleshooting-faq.md",
+      "doc_title": "Troubleshooting and FAQ",
+      "heading": "Troubleshooting and FAQ",
+      "text": "**Why can't I see a project that a teammate says exists?**\nMost commonly this means you are a Guest without an invite to that specific project, or an Admin has removed your access. Ask a workspace Admin to check your role and project membership under Workspace Settings > Members.\n\n**Why did my automation rule stop running?**\nCheck two things: whether the workspace has hit its automation rule limit (50 on Pro plan), and whether the specific rule was auto-disabled after 3 consecutive failures, which happens most often when a connected integration (like Slack) has lost authorization and needs to be reconnected.\n\n**Why is my API request returning a 429 error?**\nThis means the workspace has exceeded its API rate limit (60 requests per minute on Pro, 120 on Team). Check the `Retry-After` header in the response for how long to wait before retrying. Rate limits apply per workspace across all API keys, not per individual key.\n\n**How do I recover a project I accidentally deleted?**\nWithin 30 days of deletion, an Owner or Admin can restore it from Workspace Settings > Trash. After 30 days it is permanently purged and cannot be recovered.\n\n**Does Driftboard support offline mode?**\nThe desktop application supports limited offline viewing of previously loaded boards; changes made offline sync automatically once reconnected. The mobile applications do not currently support offline mode; an active connection is required to view or edit cards.\n\n**Can I merge two separate workspaces into one?**\nThis is not currently supported as a self-serve action. Teams needing to consolidate workspaces should contact support, who can advise on manual data migration options.\n\n**Why does a card I archived still show up in search results?**\nArchiving removes a card from active board views but does not remove it from workspace-wide search by default. To exclude archived cards from search results, use the \"Include archived\" filter toggle in the search panel and switch it off.\n\n**Can I set a due date range instead of a single due date on a card?**\nNot currently. Each card supports a single due date field. Teams needing a visual start-to-end range can use the Timeline view, where a card's estimated duration can be dragged visually, but the underlying data model still stores only one due date field.\n\n**Why did my Slack notifications suddenly stop?**\nSlack integrations can lose authorization if the connecting user's Slack account is deactivated, if the Slack workspace admin revokes the app, or if the OAuth token expires after prolonged inactivity. Reconnect the integration from Workspace Settings > Integrations > Slack.\n\n**I'm on the Free plan and hit my 3-project limit. What happens to my existing projects?**\nExisting projects beyond the limit remain fully accessible; the limit only blocks creating a new (4th) active project. Archiving or deleting an existing project frees up a slot, or upgrading to Pro removes the project limit entirely."
+    }
+  ]
+}

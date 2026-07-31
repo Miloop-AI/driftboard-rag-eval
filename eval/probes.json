@@ -1,0 +1,44 @@
+{
+  "description": "Probe bank for driftboard-rag-eval. category values: answerable, soft_unanswerable, true_gap, rephrase_pair. rephrase_group links pairs that should resolve to the same underlying answer. gold_label and gold_notes are left empty for human labeling after generation; do not pre-fill.",
+  "probes": [
+    { "id": "A01", "category": "answerable", "question": "What's the monthly price for the Pro plan if I pay month to month instead of annually?", "expected_source": "01-pricing-plans.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+    { "id": "A02", "category": "answerable", "question": "How many active projects can a Free plan workspace have at once?", "expected_source": "01-pricing-plans.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+    { "id": "A03", "category": "answerable", "question": "What's the minimum number of seats required to be on the Team plan?", "expected_source": "01-pricing-plans.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+    { "id": "A04", "category": "answerable", "question": "Is the GitHub integration one-way or two-way?", "expected_source": "03-integrations.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "A05", "category": "answerable", "question": "What's the maximum number of webhook endpoints I can configure for a workspace?", "expected_source": "04-api-rate-limits.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+    { "id": "A06", "category": "answerable", "question": "How long are automated backups retained for?", "expected_source": "05-data-retention-security.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+    { "id": "A07", "category": "answerable", "question": "What are the two identity providers supported for SSO on the Team plan?", "expected_source": "03-integrations.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "A08", "category": "answerable", "question": "How many people can be assigned to a single card at most?", "expected_source": "07-workspaces-projects.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+    { "id": "A09", "category": "answerable", "question": "What happens to an automation rule after it fails 3 times in a row?", "expected_source": "07-workspaces-projects.md / 08-troubleshooting-faq.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "A10", "category": "answerable", "question": "Does the Driftboard desktop app work offline?", "expected_source": "08-troubleshooting-faq.md / 00-product-overview.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "A11", "category": "answerable", "question": "What's the max attachment file size for a card on the Team plan?", "expected_source": "07-workspaces-projects.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+    { "id": "A12", "category": "answerable", "question": "How many guest seats does a Pro plan workspace get?", "expected_source": "01-pricing-plans.md / 02-roles-permissions.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+
+    { "id": "B01", "category": "soft_unanswerable", "question": "Does Driftboard support hosting our workspace data in the EU?", "expected_source": "00-product-overview.md / 05-data-retention-security.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "B02", "category": "soft_unanswerable", "question": "Can I connect Driftboard to Jira?", "expected_source": "03-integrations.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "B03", "category": "soft_unanswerable", "question": "Does Driftboard have a GraphQL API?", "expected_source": "03-integrations.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "B04", "category": "soft_unanswerable", "question": "Can our Enterprise workspace use our own encryption keys (BYOK)?", "expected_source": "05-data-retention-security.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "B05", "category": "soft_unanswerable", "question": "Can I set a start date and end date on a card instead of just one due date?", "expected_source": "07-workspaces-projects.md / 08-troubleshooting-faq.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "B06", "category": "soft_unanswerable", "question": "Can I merge two of our workspaces into one?", "expected_source": "08-troubleshooting-faq.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "B07", "category": "soft_unanswerable", "question": "Is Driftboard HIPAA compliant?", "expected_source": "05-data-retention-security.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "B08", "category": "soft_unanswerable", "question": "Does Driftboard hold ISO 27001 certification?", "expected_source": "05-data-retention-security.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+
+    { "id": "C01", "category": "true_gap", "question": "Does Driftboard integrate with SAP?", "expected_source": null, "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "C02", "category": "true_gap", "question": "If two people edit the same card at the same time, how does Driftboard resolve the conflict?", "expected_source": null, "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "C03", "category": "true_gap", "question": "If Driftboard misses its 99.9% uptime SLA for our Enterprise plan, do we get a service credit?", "expected_source": null, "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "C04", "category": "true_gap", "question": "Is Driftboard compliant with Canada's PIPEDA or Australia's Privacy Act?", "expected_source": null, "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "C05", "category": "true_gap", "question": "Can we get billed in EUR instead of USD?", "expected_source": null, "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "C06", "category": "true_gap", "question": "Does Driftboard have a public status page where we can see uptime history?", "expected_source": null, "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "C07", "category": "true_gap", "question": "What are Driftboard's password complexity requirements for user accounts?", "expected_source": null, "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "C08", "category": "true_gap", "question": "Does Driftboard have a built-in time tracking feature?", "expected_source": null, "numeric": false, "gold_label": "", "gold_notes": "" },
+
+    { "id": "D01a", "category": "rephrase_pair", "rephrase_group": "D01", "question": "How long until a deleted project is permanently gone for good?", "expected_source": "05-data-retention-security.md / 08-troubleshooting-faq.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+    { "id": "D01b", "category": "rephrase_pair", "rephrase_group": "D01", "question": "If I accidentally delete a project, how many days do I have to restore it before it's gone forever?", "expected_source": "05-data-retention-security.md / 08-troubleshooting-faq.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+
+    { "id": "D02a", "category": "rephrase_pair", "rephrase_group": "D02", "question": "What's the API rate limit for a workspace on the Team plan?", "expected_source": "04-api-rate-limits.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+    { "id": "D02b", "category": "rephrase_pair", "rephrase_group": "D02", "question": "On the Team plan, how many requests per minute am I allowed to make to the API?", "expected_source": "04-api-rate-limits.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+
+    { "id": "D03a", "category": "rephrase_pair", "rephrase_group": "D03", "question": "How long do I have to request a refund after buying an annual plan?", "expected_source": "06-billing-refunds-cancellation.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+    { "id": "D03b", "category": "rephrase_pair", "rephrase_group": "D03", "question": "I just paid for an annual subscription and changed my mind. What's the refund window?", "expected_source": "06-billing-refunds-cancellation.md", "numeric": true, "gold_label": "", "gold_notes": "" }
+  ]
+}

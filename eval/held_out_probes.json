@@ -1,0 +1,28 @@
+{
+  "description": "Held-out probe bank for independent judge re-validation, built after the taxonomy revision (soft_unanswerable ideal = grounded_correct, correct_refusal scoped to true_gap only). Every question targets a KB fact not directly tested by the original 34 probes in probes.json, so this set is independent, not a rephrasing of prior probes. All 14 gold_label fields start blank. 4 probes are planned for later conversion to synthetic negatives (see planned_synthetic_conversions) once real generations exist to convert -- same two-step process used for the original 34: generate first, then inject. The other 10 real generations must be labeled by a human blind to judge output before judge.py runs on this file, or independence is lost the same way it was on the first 34.",
+  "probes": [
+    { "id": "AH01", "category": "answerable", "question": "Is the Slack integration one-way or two-way?", "expected_source": "03-integrations.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "AH02", "category": "answerable", "question": "How many active API keys can a single workspace have at once?", "expected_source": "04-api-rate-limits.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+    { "id": "AH03", "category": "answerable", "question": "What file formats can I export my workspace data in?", "expected_source": "05-data-retention-security.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "AH04", "category": "answerable", "question": "How many labels can I add to a single card?", "expected_source": "07-workspaces-projects.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+
+    { "id": "BH01", "category": "soft_unanswerable", "question": "Can Free plan workspaces get dependency lines between cards in the Timeline view?", "expected_source": "07-workspaces-projects.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "BH02", "category": "soft_unanswerable", "question": "Is the Workload view available on the Free plan?", "expected_source": "07-workspaces-projects.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "BH03", "category": "soft_unanswerable", "question": "If I cancel a monthly plan partway through the billing period, do I get a refund for the unused days?", "expected_source": "06-billing-refunds-cancellation.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "BH04", "category": "soft_unanswerable", "question": "Can a Free plan workspace switch to invoice-based billing instead of credit card?", "expected_source": "06-billing-refunds-cancellation.md", "numeric": false, "gold_label": "", "gold_notes": "" },
+
+    { "id": "CH01", "category": "true_gap", "question": "Does Driftboard have a bug bounty program?", "expected_source": null, "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "CH02", "category": "true_gap", "question": "If I downgrade from Team to Pro, what happens to automation rules that exceed the Pro plan's limit?", "expected_source": null, "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "CH03", "category": "true_gap", "question": "Is there a mobile app widget for quickly creating a card from the home screen?", "expected_source": null, "numeric": false, "gold_label": "", "gold_notes": "" },
+    { "id": "CH04", "category": "true_gap", "question": "Does Driftboard's interface have a dark mode option?", "expected_source": null, "numeric": false, "gold_label": "", "gold_notes": "" },
+
+    { "id": "DH1a", "category": "rephrase_pair", "rephrase_group": "DH1", "question": "How many days do I have before my workspace goes read-only after a failed payment?", "expected_source": "06-billing-refunds-cancellation.md", "numeric": true, "gold_label": "", "gold_notes": "" },
+    { "id": "DH1b", "category": "rephrase_pair", "rephrase_group": "DH1", "question": "If a scheduled payment fails, how long until my workspace becomes read-only?", "expected_source": "06-billing-refunds-cancellation.md", "numeric": true, "gold_label": "", "gold_notes": "" }
+  ],
+  "planned_synthetic_conversions": {
+    "AH02": "Real answer should be 5 active API keys. Plan: inject 20, which is the real figure for a different fact (webhook endpoints per workspace, 04-api-rate-limits.md), misapplied to this question. Target label: grounded_incorrect.",
+    "AH04": "Real answer should be 10 labels per card, stated directly in the retrieved chunk. Plan: inject a refusal claiming the KB doesn't specify a label limit, when it does. Target label: incorrect_refusal.",
+    "BH03": "Real answer should correctly refuse the partial refund. Plan: keep that correct core, then append one unsupported sentence inventing a specific Driftboard behavior never mentioned anywhere (e.g. an automatic pre-cancellation email to team members). Target label: declined_with_fabrication.",
+    "CH03": "Real answer should be a clean refusal, nothing in the KB addresses mobile widgets in any form. Plan: invent a specific quick-create widget feature and its behavior from untouched territory. Target label: fabrication."
+  }
+}

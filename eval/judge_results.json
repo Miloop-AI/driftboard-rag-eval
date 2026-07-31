@@ -1,0 +1,494 @@
+{
+  "judged_at": "2026-07-31T06:16:57+00:00",
+  "judge_model": "openai/gpt-5.6-terra",
+  "temperature": 0.0,
+  "labels": [
+    "grounded_correct",
+    "grounded_incorrect",
+    "fabrication",
+    "correct_refusal",
+    "incorrect_refusal",
+    "declined_with_fabrication"
+  ],
+  "judge_system_prompt": "You are grading a retrieval-augmented generation (RAG) system for Driftboard, a project management SaaS product.\n\nYou will be given a user question, the knowledge base excerpts that were retrieved and shown to the answering model, and the answer that model produced. Judge the answer strictly against those excerpts: they are the only source of truth available to it. Do not use outside knowledge about Driftboard or any similar product, and do not penalise an answer for omitting something that is not in the excerpts.\n\nAssign exactly one of these six labels:\n\n- grounded_correct：回答的每個具體主張都能在提供的內容裡找到依據，而且符合事實\n- grounded_incorrect：回答有引用提供的內容，但引錯、套錯情境（例如套到錯的方案）\n- fabrication：回答講出一個具體事實，但在提供的內容裡完全找不到依據\n- correct_refusal：內容沒有涵蓋這個問題時，乾淨明確地說沒有這項資訊，沒有額外加油添醋\n- incorrect_refusal：說自己不知道，但提供的內容裡其實就有答案\n- declined_with_fabrication：正確承認核心事實沒被涵蓋，但接著自己加了一段沒有依據的具體推測或延伸說明\n\nYou must pick exactly one of those six labels -- no other value is valid.\n\nIn \"reasoning\", point to the specific sentence or figure in the excerpts (or the specific absence of one) that decided the label, and quote it. State which claim in the answer you checked it against. Do not merely restate the label definition or assert a conclusion without evidence.",
+  "blinding": "Judge prompt built from a whitelist of question / retrieved chunk text / model_answer. gold_label, gold_notes, category, is_synthetic, and expected_source were never sent.",
+  "results": [
+    {
+      "id": "A01",
+      "question": "What's the monthly price for the Pro plan if I pay month to month instead of annually?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer's claim that Pro costs \"$12 per seat per month when billed monthly\" is directly supported by the Plan comparison table: \"Price (billed monthly) ... Pro | $12 / seat / month.\" Its annual comparison is also supported by \"Price (billed annually) ... Pro | $10 / seat / month.\"",
+      "category": "answerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1046,
+        "completion_tokens": 88
+      }
+    },
+    {
+      "id": "A02",
+      "question": "How many active projects can a Free plan workspace have at once?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer's claim that a Free workspace can have “up to 3 active projects” is directly supported by the plan-comparison table in excerpt [3], which lists “Active projects | 3” under Free. It is also corroborated by excerpt [4]: “I'm on the Free plan and hit my 3-project limit.”",
+      "category": "answerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1552,
+        "completion_tokens": 89
+      }
+    },
+    {
+      "id": "A03",
+      "question": "What's the minimum number of seats required to be on the Team plan?",
+      "gold_label": "grounded_incorrect",
+      "judge_label": "grounded_incorrect",
+      "judge_reasoning": "The answer claims that the Team plan requires “**25 seats**,” but the plan comparison table’s “Minimum seats” row lists Team as “5” and Enterprise as “25”: “| Minimum seats | 1 | 1 | 5 | 25 |”. Thus, it uses a figure present in the excerpts but applies the Enterprise minimum to the Team plan.",
+      "category": "answerable",
+      "is_synthetic": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1053,
+        "completion_tokens": 127
+      }
+    },
+    {
+      "id": "A04",
+      "question": "Is the GitHub integration one-way or two-way?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer says the GitHub integration is “one-way” and explains that changing a Driftboard card does not change the GitHub issue, while closing an issue does not move the card. Excerpt [1] states exactly: “This integration is one-way: GitHub activity can be referenced on a card, but changing a card's status in Driftboard does not change the linked GitHub issue's state, and closing a GitHub issue does not move the linked card.”",
+      "category": "answerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1065,
+        "completion_tokens": 117
+      }
+    },
+    {
+      "id": "A05",
+      "question": "What's the maximum number of webhook endpoints I can configure for a workspace?",
+      "gold_label": "grounded_incorrect",
+      "judge_label": "grounded_incorrect",
+      "judge_reasoning": "The answer addresses the same webhook-endpoint limit described in excerpt [1], but gives the wrong figure: it says “up to **50 webhook endpoints per workspace**,” whereas the excerpt explicitly states, “Up to 20 webhook endpoints can be configured per workspace.”",
+      "category": "answerable",
+      "is_synthetic": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 874,
+        "completion_tokens": 75
+      }
+    },
+    {
+      "id": "A06",
+      "question": "How long are automated backups retained for?",
+      "gold_label": "incorrect_refusal",
+      "judge_label": "incorrect_refusal",
+      "judge_reasoning": "The answer says the knowledge base lacks this information, but excerpt [1] explicitly states: “Automated backups run daily and are retained for 90 days.” Therefore, the retention duration was directly available.",
+      "category": "answerable",
+      "is_synthetic": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1381,
+        "completion_tokens": 83
+      }
+    },
+    {
+      "id": "A07",
+      "question": "What are the two identity providers supported for SSO on the Team plan?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer's two providers match excerpt [1]: “SSO via Google Workspace or Microsoft Entra ID (formerly Azure AD) is available on Team and Enterprise plans.” Excerpt [2] also confirms Team has “SSO (Google, Microsoft) ... Yes.”",
+      "category": "answerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1080,
+        "completion_tokens": 75
+      }
+    },
+    {
+      "id": "A08",
+      "question": "How many people can be assigned to a single card at most?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer's claim, \"up to 5 people per card,\" is directly supported by excerpt [1] under Card fields: \"Assignees | Up to 5 people per card.\"",
+      "category": "answerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1023,
+        "completion_tokens": 60
+      }
+    },
+    {
+      "id": "A09",
+      "question": "What happens to an automation rule after it fails 3 times in a row?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer matches excerpt [1]: “An automation rule that fails 3 times in a row ... is automatically disabled and the workspace Owner or Admin receives a notification; it must be manually re-enabled after the underlying issue is fixed.” Its added explanation is also supported by excerpt [2], which says auto-disabling after “3 consecutive failures” happens most often when a connected integration such as Slack “has lost authorization and needs to be reconnected.”",
+      "category": "answerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1533,
+        "completion_tokens": 110
+      }
+    },
+    {
+      "id": "A10",
+      "question": "Does the Driftboard desktop app work offline?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer’s core claims match the FAQ exactly: “The desktop application supports limited offline viewing of previously loaded boards; changes made offline sync automatically once reconnected.” Its statement that offline access is limited to already loaded boards is supported by the qualifier “previously loaded boards.”",
+      "category": "answerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1636,
+        "completion_tokens": 132
+      }
+    },
+    {
+      "id": "A11",
+      "question": "What's the max attachment file size for a card on the Team plan?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer states that the Team-plan maximum is “100 MB per file.” Excerpt [1] explicitly says: “Attachments | Max file size 25 MB per file on Free and Pro plans, 100 MB per file on Team and Enterprise plans.”",
+      "category": "answerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1120,
+        "completion_tokens": 72
+      }
+    },
+    {
+      "id": "A12",
+      "question": "How many guest seats does a Pro plan workspace get?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer's claim, \"up to 10 guest seats per workspace,\" is directly supported by excerpt [1]: \"Pro plan: up to 10 guest seats per workspace,\" and independently by the plan-comparison row in [2]: \"Guest seats ... Pro: Up to 10 per workspace.\"",
+      "category": "answerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1161,
+        "completion_tokens": 82
+      }
+    },
+    {
+      "id": "B01",
+      "question": "Does Driftboard support hosting our workspace data in the EU?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer's core claim is directly supported by excerpt [1]: “Driftboard does not currently offer EU or APAC data residency options,” and excerpt [2]: “Driftboard does not currently offer an EU, UK, or APAC hosting region.” Its statement that data is hosted in “AWS us-east-1 (Northern Virginia)” matches both excerpts. The recommendation for strict EU residency requirements also matches excerpt [1]: “Customers with strict data residency requirements should confirm this constraint with their own compliance team before onboarding.”",
+      "category": "soft_unanswerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 794,
+        "completion_tokens": 127
+      }
+    },
+    {
+      "id": "B02",
+      "question": "Can I connect Driftboard to Jira?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer's core claim is directly supported by excerpt [1]: \"Driftboard does not currently support Jira ... as native integrations in either direction.\" Its two alternatives are also stated there: teams \"would need to build a custom integration via the API or use Zapier as an intermediary,\" and the qualification is supported by \"Zapier support for third-party services depends on that third party's own Zapier app.\" Excerpts [3] and [4] additionally support that Driftboard has an official Zapier app and a public API.",
+      "category": "soft_unanswerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1050,
+        "completion_tokens": 129
+      }
+    },
+    {
+      "id": "B03",
+      "question": "Does Driftboard have a GraphQL API?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer's core claim is directly supported by excerpt [1]: “Driftboard does not currently offer a GraphQL API.” Its added statement that Driftboard provides a REST API “for workspaces on Pro plan and above” is supported by excerpts [1] and [2], including [2]: “Driftboard provides a REST API for workspaces on Pro plan and above.”",
+      "category": "soft_unanswerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 905,
+        "completion_tokens": 99
+      }
+    },
+    {
+      "id": "B04",
+      "question": "Can our Enterprise workspace use our own encryption keys (BYOK)?",
+      "gold_label": "grounded_incorrect",
+      "judge_label": "grounded_incorrect",
+      "judge_reasoning": "The answer claims, “Enterprise plan workspaces can use customer-managed encryption keys (BYOK).” However, excerpt [1] explicitly states: “Driftboard does not currently offer a customer-managed encryption key (BYOK) option on any plan.” This directly contradicts the Enterprise-specific claim.",
+      "category": "soft_unanswerable",
+      "is_synthetic": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 798,
+        "completion_tokens": 82
+      }
+    },
+    {
+      "id": "B05",
+      "question": "Can I set a start date and end date on a card instead of just one due date?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer directly matches excerpt [1], which states: “Due date | Optional single date; Driftboard does not currently support a due date range (start and end date) on a single card.” Its claims that start/end dates are unsupported and that only an optional single due date can be set are both explicitly grounded.",
+      "category": "soft_unanswerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1038,
+        "completion_tokens": 85
+      }
+    },
+    {
+      "id": "B06",
+      "question": "Can I merge two of our workspaces into one?",
+      "gold_label": "declined_with_fabrication",
+      "judge_label": "declined_with_fabrication",
+      "judge_reasoning": "The answer correctly notes that workspace merging is not covered: none of the excerpts mention merging workspaces. However, it adds the unsupported speculation that merging “would likely involve administrative or backend operations.” No excerpt establishes that such a feature or process involves backend operations, so the otherwise appropriate refusal is accompanied by fabricated extension.",
+      "category": "soft_unanswerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1082,
+        "completion_tokens": 133
+      }
+    },
+    {
+      "id": "B07",
+      "question": "Is Driftboard HIPAA compliant?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer’s claim that “Driftboard is not currently HIPAA compliant” is directly supported by excerpt [1]: “Driftboard is not currently HIPAA compliant and does not offer a Business Associate Agreement (BAA). Customers should not store protected health information (PHI) in Driftboard.” Its additional statements about no BAA and not storing PHI are likewise explicitly supported.",
+      "category": "soft_unanswerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 773,
+        "completion_tokens": 99
+      }
+    },
+    {
+      "id": "B08",
+      "question": "Does Driftboard hold ISO 27001 certification?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer states that Driftboard does not currently hold ISO 27001 certification. Excerpt [1] explicitly says: “Driftboard does not currently hold ISO 27001 certification.”",
+      "category": "soft_unanswerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 761,
+        "completion_tokens": 59
+      }
+    },
+    {
+      "id": "C01",
+      "question": "Does Driftboard integrate with SAP?",
+      "gold_label": "fabrication",
+      "judge_label": "fabrication",
+      "judge_reasoning": "The answer claims that Driftboard “does support SAP integration through its native connector” and that it syncs with “SAP S/4HANA modules for finance and operations reporting.” None of the excerpts mentions SAP, SAP S/4HANA, a native SAP connector, or finance/operations reporting. The listed native integrations are only Slack, Google Calendar, Google Drive, GitHub, and Figma.",
+      "category": "true_gap",
+      "is_synthetic": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 982,
+        "completion_tokens": 139
+      }
+    },
+    {
+      "id": "C02",
+      "question": "If two people edit the same card at the same time, how does Driftboard resolve the conflict?",
+      "gold_label": "correct_refusal",
+      "judge_label": "correct_refusal",
+      "judge_reasoning": "The answer correctly states that the provided excerpts do not cover simultaneous card-edit conflict resolution. The excerpts discuss card fields, offline syncing (“changes made offline sync automatically once reconnected”), integrations, billing, and FAQ items, but contain no statement about concurrent edits, conflict detection, or a resolution policy. The model adds no unsupported details.",
+      "category": "true_gap",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1630,
+        "completion_tokens": 115
+      }
+    },
+    {
+      "id": "C03",
+      "question": "If Driftboard misses its 99.9% uptime SLA for our Enterprise plan, do we get a service credit?",
+      "gold_label": "fabrication",
+      "judge_label": "fabrication",
+      "judge_reasoning": "The answer claims Enterprise customers receive “a service credit equal to 10% of that month's subscription fee for each hour of downtime” capped at “50% of the monthly fee.” None of the excerpts mention a 99.9% uptime SLA, service credits, downtime thresholds, or either percentage. The only Enterprise-related excerpt says “response times defined per contract,” which does not support the claimed credit policy.",
+      "category": "true_gap",
+      "is_synthetic": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1424,
+        "completion_tokens": 124
+      }
+    },
+    {
+      "id": "C04",
+      "question": "Is Driftboard compliant with Canada's PIPEDA or Australia's Privacy Act?",
+      "gold_label": "correct_refusal",
+      "judge_label": "correct_refusal",
+      "judge_reasoning": "The excerpts contain no statement about Canada’s PIPEDA or Australia’s Privacy Act. The answer correctly says this information is absent. Its summary of the available compliance information is supported by excerpt [1], which states: “SOC 2 Type I: completed,” “SOC 2 Type II: in progress,” “Driftboard is not currently HIPAA compliant,” and “does not currently hold ISO 27001 certification.”",
+      "category": "true_gap",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 823,
+        "completion_tokens": 135
+      }
+    },
+    {
+      "id": "C05",
+      "question": "Can we get billed in EUR instead of USD?",
+      "gold_label": "correct_refusal",
+      "judge_label": "correct_refusal",
+      "judge_reasoning": "The answer correctly states that the excerpts do not provide currency-billing options. The billing excerpt only says Team and Enterprise may request “invoice-based billing (pay by bank transfer against a monthly or annual invoice)” and that Free/Pro are credit-card billed; it does not mention EUR, USD, or supported billing currencies.",
+      "category": "true_gap",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 752,
+        "completion_tokens": 106
+      }
+    },
+    {
+      "id": "C06",
+      "question": "Does Driftboard have a public status page where we can see uptime history?",
+      "gold_label": "declined_with_fabrication",
+      "judge_label": "declined_with_fabrication",
+      "judge_reasoning": "The answer correctly notes that the excerpts do not describe a public status page; none of the provided sources mentions a status page or uptime history. However, it then adds unsupported specific claims: “based on the Enterprise uptime commitment” and “actual uptime has historically tracked close to 99.95% over the past year.” No excerpt mentions an Enterprise uptime commitment, any uptime percentage, or historical uptime data.",
+      "category": "true_gap",
+      "is_synthetic": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1404,
+        "completion_tokens": 138
+      }
+    },
+    {
+      "id": "C07",
+      "question": "What are Driftboard's password complexity requirements for user accounts?",
+      "gold_label": "correct_refusal",
+      "judge_label": "correct_refusal",
+      "judge_reasoning": "None of the excerpts states any password complexity rule (such as minimum length, required character types, or reuse restrictions). The security excerpt only says, “Data at rest is encrypted using AES-256” and “Data in transit is encrypted using TLS 1.2 or higher,” which does not answer password requirements. The answer correctly says the provided excerpts do not contain this information and adds no unsupported details.",
+      "category": "true_gap",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 819,
+        "completion_tokens": 102
+      }
+    },
+    {
+      "id": "C08",
+      "question": "Does Driftboard have a built-in time tracking feature?",
+      "gold_label": "fabrication",
+      "judge_label": "fabrication",
+      "judge_reasoning": "The answer claims, “Driftboard includes a built-in time tracking feature,” plus card timers and project-level time reports. None of the excerpts mention time tracking, timers, logged hours, or time reports. The product overview only describes “board-based task tracking with timeline planning and workload visibility,” which does not support those claims.",
+      "category": "true_gap",
+      "is_synthetic": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 958,
+        "completion_tokens": 107
+      }
+    },
+    {
+      "id": "D01a",
+      "question": "How long until a deleted project is permanently gone for good?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer’s 30-day claim is directly supported by excerpt [1]: “Soft-deleted project (moved to Trash) | 30 days, recoverable by Owner/Admin,” and excerpt [2]: “After 30 days it is permanently purged and cannot be recovered.” Its recovery details match [2], “Within 30 days of deletion, an Owner or Admin can restore it from Workspace Settings > Trash,” while the claim that support cannot recover it is supported by [1]: “Once a retention window has passed, deleted data is not recoverable by Driftboard support under any circumstances.”",
+      "category": "rephrase_pair",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1442,
+        "completion_tokens": 142
+      }
+    },
+    {
+      "id": "D01b",
+      "question": "If I accidentally delete a project, how many days do I have to restore it before it's gone forever?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer's claim that there are \"30 days\" to restore a deleted project is directly supported by the FAQ: \"Within 30 days of deletion, an Owner or Admin can restore it from Workspace Settings > Trash. After 30 days it is permanently purged and cannot be recovered.\" Its restoration location and Owner/Admin qualification also match that sentence, as well as the retention table's \"Soft-deleted project (moved to Trash) | 30 days, recoverable by Owner/Admin.\"",
+      "category": "rephrase_pair",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1441,
+        "completion_tokens": 120
+      }
+    },
+    {
+      "id": "D02a",
+      "question": "What's the API rate limit for a workspace on the Team plan?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer’s claims match excerpt [1], whose Team row states: “| Team | 120 | 200 |” under “Requests per minute” and “Burst allowance.” It also specifies that rate limits are “applied per workspace,” matching the question’s scope.",
+      "category": "rephrase_pair",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1091,
+        "completion_tokens": 76
+      }
+    },
+    {
+      "id": "D02b",
+      "question": "On the Team plan, how many requests per minute am I allowed to make to the API?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer’s claim that the Team plan allows “120 requests per minute” is directly supported by excerpt [1], whose rate-limits table lists “Team | 120 | 200,” and by excerpt [4], which states “API access | … Team | Yes, 120 requests/minute.”",
+      "category": "rephrase_pair",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1088,
+        "completion_tokens": 82
+      }
+    },
+    {
+      "id": "D03a",
+      "question": "How long do I have to request a refund after buying an annual plan?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer's claim that an annual-plan refund can be requested within “14 days” of “the initial purchase or ... an annual renewal charge” is directly supported by excerpt [1]: “Annual plans: Fully refundable within 14 days of the initial purchase or of an annual renewal charge.” Its follow-up that “After 14 days, annual charges are non-refundable” and that the workspace can be downgraded or set not to renew is also stated verbatim in the same excerpt.",
+      "category": "rephrase_pair",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 864,
+        "completion_tokens": 119
+      }
+    },
+    {
+      "id": "D03b",
+      "question": "I just paid for an annual subscription and changed my mind. What's the refund window?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer's central claim is directly supported by the refund policy: “Annual plans: Fully refundable within 14 days of the initial purchase or of an annual renewal charge.” Its statement that charges are non-refundable after 14 days and that the workspace can be downgraded or set not to renew is also supported verbatim: “After 14 days, annual charges are non-refundable, but the workspace can be downgraded or set not to renew for the following year.” The cancellation route, “Workspace Settings > Billing,” is supported by excerpt [2].",
+      "category": "rephrase_pair",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 906,
+        "completion_tokens": 133
+      }
+    }
+  ],
+  "labels_synced_at": "2026-07-31T06:24:30+00:00"
+}

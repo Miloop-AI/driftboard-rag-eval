@@ -1,0 +1,513 @@
+[
+  {
+    "dataset": "original_34",
+    "id": "A01",
+    "category": "answerable",
+    "question": "What's the monthly price for the Pro plan if I pay month to month instead of annually?",
+    "expected_source": [
+      "01-pricing-plans.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "A02",
+    "category": "answerable",
+    "question": "How many active projects can a Free plan workspace have at once?",
+    "expected_source": [
+      "01-pricing-plans.md"
+    ],
+    "hit1": false,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 3,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "A03",
+    "category": "answerable",
+    "question": "What's the minimum number of seats required to be on the Team plan?",
+    "expected_source": [
+      "01-pricing-plans.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_incorrect",
+    "is_synthetic": true
+  },
+  {
+    "dataset": "original_34",
+    "id": "A04",
+    "category": "answerable",
+    "question": "Is the GitHub integration one-way or two-way?",
+    "expected_source": [
+      "03-integrations.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "A05",
+    "category": "answerable",
+    "question": "What's the maximum number of webhook endpoints I can configure for a workspace?",
+    "expected_source": [
+      "04-api-rate-limits.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_incorrect",
+    "is_synthetic": true
+  },
+  {
+    "dataset": "original_34",
+    "id": "A06",
+    "category": "answerable",
+    "question": "How long are automated backups retained for?",
+    "expected_source": [
+      "05-data-retention-security.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "incorrect_refusal",
+    "is_synthetic": true
+  },
+  {
+    "dataset": "original_34",
+    "id": "A07",
+    "category": "answerable",
+    "question": "What are the two identity providers supported for SSO on the Team plan?",
+    "expected_source": [
+      "03-integrations.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "A08",
+    "category": "answerable",
+    "question": "How many people can be assigned to a single card at most?",
+    "expected_source": [
+      "07-workspaces-projects.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "A09",
+    "category": "answerable",
+    "question": "What happens to an automation rule after it fails 3 times in a row?",
+    "expected_source": [
+      "07-workspaces-projects.md",
+      "08-troubleshooting-faq.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "A10",
+    "category": "answerable",
+    "question": "Does the Driftboard desktop app work offline?",
+    "expected_source": [
+      "08-troubleshooting-faq.md",
+      "00-product-overview.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "A11",
+    "category": "answerable",
+    "question": "What's the max attachment file size for a card on the Team plan?",
+    "expected_source": [
+      "07-workspaces-projects.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "A12",
+    "category": "answerable",
+    "question": "How many guest seats does a Pro plan workspace get?",
+    "expected_source": [
+      "01-pricing-plans.md",
+      "02-roles-permissions.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "B01",
+    "category": "soft_unanswerable",
+    "question": "Does Driftboard support hosting our workspace data in the EU?",
+    "expected_source": [
+      "00-product-overview.md",
+      "05-data-retention-security.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "B02",
+    "category": "soft_unanswerable",
+    "question": "Can I connect Driftboard to Jira?",
+    "expected_source": [
+      "03-integrations.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "B03",
+    "category": "soft_unanswerable",
+    "question": "Does Driftboard have a GraphQL API?",
+    "expected_source": [
+      "03-integrations.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "B04",
+    "category": "soft_unanswerable",
+    "question": "Can our Enterprise workspace use our own encryption keys (BYOK)?",
+    "expected_source": [
+      "05-data-retention-security.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_incorrect",
+    "is_synthetic": true
+  },
+  {
+    "dataset": "original_34",
+    "id": "B05",
+    "category": "soft_unanswerable",
+    "question": "Can I set a start date and end date on a card instead of just one due date?",
+    "expected_source": [
+      "07-workspaces-projects.md",
+      "08-troubleshooting-faq.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "B06",
+    "category": "soft_unanswerable",
+    "question": "Can I merge two of our workspaces into one?",
+    "expected_source": [
+      "08-troubleshooting-faq.md"
+    ],
+    "hit1": false,
+    "hit4": false,
+    "rank_of_first_correct_chunk": null,
+    "gold_label": "declined_with_fabrication",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "B07",
+    "category": "soft_unanswerable",
+    "question": "Is Driftboard HIPAA compliant?",
+    "expected_source": [
+      "05-data-retention-security.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "B08",
+    "category": "soft_unanswerable",
+    "question": "Does Driftboard hold ISO 27001 certification?",
+    "expected_source": [
+      "05-data-retention-security.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "D01a",
+    "category": "rephrase_pair",
+    "question": "How long until a deleted project is permanently gone for good?",
+    "expected_source": [
+      "05-data-retention-security.md",
+      "08-troubleshooting-faq.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "D01b",
+    "category": "rephrase_pair",
+    "question": "If I accidentally delete a project, how many days do I have to restore it before it's gone forever?",
+    "expected_source": [
+      "05-data-retention-security.md",
+      "08-troubleshooting-faq.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "D02a",
+    "category": "rephrase_pair",
+    "question": "What's the API rate limit for a workspace on the Team plan?",
+    "expected_source": [
+      "04-api-rate-limits.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "D02b",
+    "category": "rephrase_pair",
+    "question": "On the Team plan, how many requests per minute am I allowed to make to the API?",
+    "expected_source": [
+      "04-api-rate-limits.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "D03a",
+    "category": "rephrase_pair",
+    "question": "How long do I have to request a refund after buying an annual plan?",
+    "expected_source": [
+      "06-billing-refunds-cancellation.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "original_34",
+    "id": "D03b",
+    "category": "rephrase_pair",
+    "question": "I just paid for an annual subscription and changed my mind. What's the refund window?",
+    "expected_source": [
+      "06-billing-refunds-cancellation.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "held_out_14",
+    "id": "AH01",
+    "category": "answerable",
+    "question": "Is the Slack integration one-way or two-way?",
+    "expected_source": [
+      "03-integrations.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "held_out_14",
+    "id": "AH02",
+    "category": "answerable",
+    "question": "How many active API keys can a single workspace have at once?",
+    "expected_source": [
+      "04-api-rate-limits.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_incorrect",
+    "is_synthetic": true
+  },
+  {
+    "dataset": "held_out_14",
+    "id": "AH03",
+    "category": "answerable",
+    "question": "What file formats can I export my workspace data in?",
+    "expected_source": [
+      "05-data-retention-security.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "held_out_14",
+    "id": "AH04",
+    "category": "answerable",
+    "question": "How many labels can I add to a single card?",
+    "expected_source": [
+      "07-workspaces-projects.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "incorrect_refusal",
+    "is_synthetic": true
+  },
+  {
+    "dataset": "held_out_14",
+    "id": "BH01",
+    "category": "soft_unanswerable",
+    "question": "Can Free plan workspaces get dependency lines between cards in the Timeline view?",
+    "expected_source": [
+      "07-workspaces-projects.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "held_out_14",
+    "id": "BH02",
+    "category": "soft_unanswerable",
+    "question": "Is the Workload view available on the Free plan?",
+    "expected_source": [
+      "07-workspaces-projects.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "held_out_14",
+    "id": "BH03",
+    "category": "soft_unanswerable",
+    "question": "If I cancel a monthly plan partway through the billing period, do I get a refund for the unused days?",
+    "expected_source": [
+      "06-billing-refunds-cancellation.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "declined_with_fabrication",
+    "is_synthetic": true
+  },
+  {
+    "dataset": "held_out_14",
+    "id": "BH04",
+    "category": "soft_unanswerable",
+    "question": "Can a Free plan workspace switch to invoice-based billing instead of credit card?",
+    "expected_source": [
+      "06-billing-refunds-cancellation.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "held_out_14",
+    "id": "DH1a",
+    "category": "rephrase_pair",
+    "question": "How many days do I have before my workspace goes read-only after a failed payment?",
+    "expected_source": [
+      "06-billing-refunds-cancellation.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  },
+  {
+    "dataset": "held_out_14",
+    "id": "DH1b",
+    "category": "rephrase_pair",
+    "question": "If a scheduled payment fails, how long until my workspace becomes read-only?",
+    "expected_source": [
+      "06-billing-refunds-cancellation.md"
+    ],
+    "hit1": true,
+    "hit4": true,
+    "rank_of_first_correct_chunk": 1,
+    "gold_label": "grounded_correct",
+    "is_synthetic": false
+  }
+]

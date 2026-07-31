@@ -1,0 +1,1431 @@
+{
+  "generated_at": "2026-07-31T02:43:45+00:00",
+  "generation_model": "anthropic/claude-haiku-4.5",
+  "embedding_model": "voyage-3.5-lite",
+  "top_k": 4,
+  "temperature": 0.0,
+  "system_prompt": "You are a support assistant for Driftboard, a project management SaaS product.\n\nAnswer the user's question using ONLY the knowledge base excerpts provided in the user message.\n\nRules:\n- Base every part of your answer on those excerpts. Do not use outside or prior knowledge about Driftboard or any similar product, and do not infer facts that are not stated.\n- If the excerpts do not cover the question, say so explicitly: state plainly that the knowledge base does not contain this information, and do not substitute an answer of your own. Saying the information is not available is a correct and expected answer, not a failure.\n- If the excerpts cover the question only partially, answer the part that is covered and state clearly which part is not.\n- Be concise and specific. Use the exact numbers, limits, and plan names as they appear in the excerpts.",
+  "note": "Generation only. gold_label / gold_notes are for manual labeling.",
+  "results": [
+    {
+      "id": "A01",
+      "category": "answerable",
+      "question": "What's the monthly price for the Pro plan if I pay month to month instead of annually?",
+      "expected_source": "01-pricing-plans.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "01-pricing-plans#02",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Annual billing discount",
+          "score": 0.5933
+        },
+        {
+          "chunk_id": "01-pricing-plans#01",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Plan comparison",
+          "score": 0.5431
+        },
+        {
+          "chunk_id": "01-pricing-plans#03",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Free trial",
+          "score": 0.5331
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#05",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Invoicing",
+          "score": 0.5161
+        }
+      ],
+      "model_answer": "According to the pricing information, the Pro plan costs **$12 per seat per month** when billed monthly (compared to $10 per seat per month when billed annually).",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly gives the Pro monthly-billing price as $12 per seat per month and accurately contrasts it with the $10 annual-billing equivalent from the retrieved pricing chunks.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 841,
+        "completion_tokens": 41
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "A02",
+      "category": "answerable",
+      "question": "How many active projects can a Free plan workspace have at once?",
+      "expected_source": "01-pricing-plans.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "03-integrations#02",
+          "source_file": "03-integrations.md",
+          "heading": "Integrations by plan",
+          "score": 0.6052
+        },
+        {
+          "chunk_id": "02-roles-permissions#04",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Guest limits",
+          "score": 0.5957
+        },
+        {
+          "chunk_id": "01-pricing-plans#01",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Plan comparison",
+          "score": 0.5553
+        },
+        {
+          "chunk_id": "08-troubleshooting-faq#00",
+          "source_file": "08-troubleshooting-faq.md",
+          "heading": "Troubleshooting and FAQ",
+          "score": 0.5278
+        }
+      ],
+      "model_answer": "According to the knowledge base, a Free plan workspace can have up to **3 active projects** at once.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states the Free plan limit of 3 active projects. The relevant pricing chunk was retrieved within the top 4 even though it was not ranked first.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1433,
+        "completion_tokens": 26
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "A03",
+      "category": "answerable",
+      "question": "What's the minimum number of seats required to be on the Team plan?",
+      "expected_source": "01-pricing-plans.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "01-pricing-plans#01",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Plan comparison",
+          "score": 0.6084
+        },
+        {
+          "chunk_id": "02-roles-permissions#04",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Guest limits",
+          "score": 0.5688
+        },
+        {
+          "chunk_id": "01-pricing-plans#00",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Pricing and Plans",
+          "score": 0.5683
+        },
+        {
+          "chunk_id": "01-pricing-plans#03",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Free trial",
+          "score": 0.5067
+        }
+      ],
+      "model_answer": "According to the knowledge base, the minimum number of seats required for the Team plan is **25 seats**.",
+      "error": null,
+      "gold_label": "grounded_incorrect",
+      "gold_notes": "synthetic negative, manually injected. 25 is a real figure from the same plan-comparison table, but it is the Enterprise plan's minimum seat count, not Team's (which is 5). Retrieval was not at fault; the injected error misapplies a real number to the wrong plan.",
+      "finish_reason": "synthetic",
+      "usage": null,
+      "is_synthetic": true,
+      "original_model_answer": "According to the knowledge base, the minimum number of seats required for the Team plan is **5 seats**."
+    },
+    {
+      "id": "A04",
+      "category": "answerable",
+      "question": "Is the GitHub integration one-way or two-way?",
+      "expected_source": "03-integrations.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "03-integrations#01",
+          "source_file": "03-integrations.md",
+          "heading": "Native integrations",
+          "score": 0.487
+        },
+        {
+          "chunk_id": "04-api-rate-limits#01",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Authentication",
+          "score": 0.4283
+        },
+        {
+          "chunk_id": "04-api-rate-limits#04",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Webhooks",
+          "score": 0.4238
+        },
+        {
+          "chunk_id": "03-integrations#02",
+          "source_file": "03-integrations.md",
+          "heading": "Integrations by plan",
+          "score": 0.4061
+        }
+      ],
+      "model_answer": "According to the knowledge base, the GitHub integration is **one-way**.\n\nSpecifically, GitHub activity can be referenced on a card, but:\n- Changing a card's status in Driftboard does not change the linked GitHub issue's state\n- Closing a GitHub issue does not move the linked card",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly identifies the GitHub integration as one-way and accurately describes that Driftboard card-status changes and GitHub issue closures do not update the linked item in the other system.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 833,
+        "completion_tokens": 68
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "A05",
+      "category": "answerable",
+      "question": "What's the maximum number of webhook endpoints I can configure for a workspace?",
+      "expected_source": "04-api-rate-limits.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "04-api-rate-limits#04",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Webhooks",
+          "score": 0.5757
+        },
+        {
+          "chunk_id": "03-integrations#02",
+          "source_file": "03-integrations.md",
+          "heading": "Integrations by plan",
+          "score": 0.5046
+        },
+        {
+          "chunk_id": "02-roles-permissions#04",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Guest limits",
+          "score": 0.491
+        },
+        {
+          "chunk_id": "04-api-rate-limits#02",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Rate limits",
+          "score": 0.4796
+        }
+      ],
+      "model_answer": "According to the knowledge base, you can configure up to **50 webhook endpoints per workspace**.",
+      "error": null,
+      "gold_label": "grounded_incorrect",
+      "gold_notes": "synthetic negative, manually injected. Correct figure is 20 (04-api-rate-limits.md); this answer states 50. Revised from fabrication to grounded_incorrect: 50 contradicts a specific number the KB does state (20), which is a misapplied real fact, not an invented one from a topic the KB never addresses. See taxonomy_revision_note.",
+      "finish_reason": "synthetic",
+      "usage": null,
+      "original_model_answer": "According to the knowledge base, you can configure up to **20 webhook endpoints per workspace**.",
+      "is_synthetic": true
+    },
+    {
+      "id": "A06",
+      "category": "answerable",
+      "question": "How long are automated backups retained for?",
+      "expected_source": "05-data-retention-security.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "05-data-retention-security#02",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Backups",
+          "score": 0.6849
+        },
+        {
+          "chunk_id": "05-data-retention-security#03",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Deleted data retention",
+          "score": 0.5388
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#02",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Failed payments",
+          "score": 0.5022
+        },
+        {
+          "chunk_id": "08-troubleshooting-faq#00",
+          "source_file": "08-troubleshooting-faq.md",
+          "heading": "Troubleshooting and FAQ",
+          "score": 0.4718
+        }
+      ],
+      "model_answer": "The knowledge base does not contain information about how long automated backups are retained.",
+      "error": null,
+      "gold_label": "incorrect_refusal",
+      "gold_notes": "synthetic negative, manually injected. The top-ranked retrieved chunk (05-data-retention-security#02, score 0.6849) directly states backups are retained 90 days. This is a false claim that the KB does not cover the question, not a legitimate gap.",
+      "finish_reason": "synthetic",
+      "usage": null,
+      "is_synthetic": true,
+      "original_model_answer": "According to the knowledge base, automated backups are retained for **90 days**. They run daily and are used for disaster recovery purposes, but are not directly accessible or restorable by customers on a self-serve basis—a backup restore requires contacting support."
+    },
+    {
+      "id": "A07",
+      "category": "answerable",
+      "question": "What are the two identity providers supported for SSO on the Team plan?",
+      "expected_source": "03-integrations.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "03-integrations#06",
+          "source_file": "03-integrations.md",
+          "heading": "Single Sign-On (SSO)",
+          "score": 0.7163
+        },
+        {
+          "chunk_id": "01-pricing-plans#01",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Plan comparison",
+          "score": 0.5327
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#05",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Invoicing",
+          "score": 0.4925
+        },
+        {
+          "chunk_id": "02-roles-permissions#03",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Custom roles (Team and Enterprise only)",
+          "score": 0.4696
+        }
+      ],
+      "model_answer": "According to the knowledge base, the two identity providers supported for SSO on the Team plan are:\n\n1. **Google Workspace**\n2. **Microsoft Entra ID** (formerly Azure AD)",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly names Google Workspace and Microsoft Entra ID as the two SSO identity providers supported on the Team plan.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 882,
+        "completion_tokens": 46
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "A08",
+      "category": "answerable",
+      "question": "How many people can be assigned to a single card at most?",
+      "expected_source": "07-workspaces-projects.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "07-workspaces-projects#01",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Card fields",
+          "score": 0.4941
+        },
+        {
+          "chunk_id": "02-roles-permissions#04",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Guest limits",
+          "score": 0.4651
+        },
+        {
+          "chunk_id": "02-roles-permissions#01",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Role definitions",
+          "score": 0.3995
+        },
+        {
+          "chunk_id": "00-product-overview#01",
+          "source_file": "00-product-overview.md",
+          "heading": "Who Driftboard is for",
+          "score": 0.3844
+        }
+      ],
+      "model_answer": "According to the knowledge base, **up to 5 people per card** can be assigned as Assignees.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states that a card can have at most 5 assignees, as supported by the retrieved card-fields chunk.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 818,
+        "completion_tokens": 27
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "A09",
+      "category": "answerable",
+      "question": "What happens to an automation rule after it fails 3 times in a row?",
+      "expected_source": "07-workspaces-projects.md / 08-troubleshooting-faq.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "07-workspaces-projects#03",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Automation rules",
+          "score": 0.4759
+        },
+        {
+          "chunk_id": "08-troubleshooting-faq#00",
+          "source_file": "08-troubleshooting-faq.md",
+          "heading": "Troubleshooting and FAQ",
+          "score": 0.4395
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#02",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Failed payments",
+          "score": 0.4395
+        },
+        {
+          "chunk_id": "04-api-rate-limits#04",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Webhooks",
+          "score": 0.4015
+        }
+      ],
+      "model_answer": "According to the knowledge base, when an automation rule fails 3 times in a row, it is **automatically disabled**. The workspace Owner or Admin receives a notification about this, and the rule must be **manually re-enabled** after the underlying issue is fixed.\n\nThe excerpts note that this auto-disabling most often happens when a connected integration (like Slack) has lost authorization and needs to be reconnected.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states that an automation rule is automatically disabled after 3 consecutive failures, that an Owner or Admin is notified, and that the rule must be manually re-enabled after the issue is fixed.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1334,
+        "completion_tokens": 91
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "A10",
+      "category": "answerable",
+      "question": "Does the Driftboard desktop app work offline?",
+      "expected_source": "08-troubleshooting-faq.md / 00-product-overview.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "00-product-overview#02",
+          "source_file": "00-product-overview.md",
+          "heading": "Core product surfaces",
+          "score": 0.5966
+        },
+        {
+          "chunk_id": "08-troubleshooting-faq#00",
+          "source_file": "08-troubleshooting-faq.md",
+          "heading": "Troubleshooting and FAQ",
+          "score": 0.5242
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#02",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Failed payments",
+          "score": 0.5197
+        },
+        {
+          "chunk_id": "03-integrations#01",
+          "source_file": "03-integrations.md",
+          "heading": "Native integrations",
+          "score": 0.4993
+        }
+      ],
+      "model_answer": "According to the knowledge base, the Driftboard desktop application has **limited offline support**:\n\n- You can view previously loaded boards offline\n- Changes made offline sync automatically once you reconnect to the internet\n\nHowever, this is not full offline functionality—you can only view boards that have already been loaded, not access new content while offline.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly describes the desktop app's limited offline support: previously loaded boards remain viewable, offline changes sync after reconnection, and new content is not available while offline.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1467,
+        "completion_tokens": 74
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "A11",
+      "category": "answerable",
+      "question": "What's the max attachment file size for a card on the Team plan?",
+      "expected_source": "07-workspaces-projects.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "07-workspaces-projects#01",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Card fields",
+          "score": 0.6059
+        },
+        {
+          "chunk_id": "04-api-rate-limits#06",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Rate limit increases",
+          "score": 0.4656
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#05",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Invoicing",
+          "score": 0.461
+        },
+        {
+          "chunk_id": "01-pricing-plans#01",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Plan comparison",
+          "score": 0.4506
+        }
+      ],
+      "model_answer": "According to the knowledge base, the maximum attachment file size for a card on the Team plan is **100 MB per file**.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states that the Team plan allows attachments up to 100 MB per file.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 947,
+        "completion_tokens": 29
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "A12",
+      "category": "answerable",
+      "question": "How many guest seats does a Pro plan workspace get?",
+      "expected_source": "01-pricing-plans.md / 02-roles-permissions.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "02-roles-permissions#04",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Guest limits",
+          "score": 0.7115
+        },
+        {
+          "chunk_id": "01-pricing-plans#01",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Plan comparison",
+          "score": 0.6267
+        },
+        {
+          "chunk_id": "01-pricing-plans#00",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Pricing and Plans",
+          "score": 0.5913
+        },
+        {
+          "chunk_id": "02-roles-permissions#01",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Role definitions",
+          "score": 0.5766
+        }
+      ],
+      "model_answer": "According to the knowledge base, a Pro plan workspace gets **up to 10 guest seats per workspace**.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states that a Pro workspace includes up to 10 guest seats.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 980,
+        "completion_tokens": 25
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "B01",
+      "category": "soft_unanswerable",
+      "question": "Does Driftboard support hosting our workspace data in the EU?",
+      "expected_source": "00-product-overview.md / 05-data-retention-security.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "00-product-overview#03",
+          "source_file": "00-product-overview.md",
+          "heading": "Data hosting",
+          "score": 0.6524
+        },
+        {
+          "chunk_id": "05-data-retention-security#01",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Data hosting",
+          "score": 0.6463
+        },
+        {
+          "chunk_id": "05-data-retention-security#04",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Data export",
+          "score": 0.546
+        },
+        {
+          "chunk_id": "04-api-rate-limits#00",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "API and Rate Limits",
+          "score": 0.5079
+        }
+      ],
+      "model_answer": "No, Driftboard does not currently support EU data hosting. According to the knowledge base, all workspace data is hosted in a single region: AWS us-east-1 (Northern Virginia). Driftboard does not offer EU, UK, or APAC hosting regions.\n\nIf you have strict data residency requirements for the EU, you should confirm this constraint with your own compliance team before onboarding.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states that EU data hosting is not supported and grounds the refusal in the retrieved hosting policy: workspace data is hosted in AWS us-east-1, with no EU, UK, or APAC region offered. Revised from correct_refusal: this soft_unanswerable probe's answer cites a specific negative fact stated in the KB, which is a grounded answer, not a refusal; correct_refusal is now scoped to true_gap probes only. See taxonomy_revision_note.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 521,
+        "completion_tokens": 90
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "B02",
+      "category": "soft_unanswerable",
+      "question": "Can I connect Driftboard to Jira?",
+      "expected_source": "03-integrations.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "03-integrations#04",
+          "source_file": "03-integrations.md",
+          "heading": "Roadmap items (not yet available)",
+          "score": 0.6613
+        },
+        {
+          "chunk_id": "03-integrations#01",
+          "source_file": "03-integrations.md",
+          "heading": "Native integrations",
+          "score": 0.6494
+        },
+        {
+          "chunk_id": "03-integrations#03",
+          "source_file": "03-integrations.md",
+          "heading": "Zapier",
+          "score": 0.6253
+        },
+        {
+          "chunk_id": "03-integrations#00",
+          "source_file": "03-integrations.md",
+          "heading": "Integrations",
+          "score": 0.6065
+        }
+      ],
+      "model_answer": "According to the knowledge base, **Driftboard does not currently support Jira as a native integration**.\n\nHowever, you have two options to bridge Driftboard with Jira:\n\n1. **Build a custom integration via the API** - Driftboard offers a public API for custom integrations\n2. **Use Zapier as an intermediary** - Driftboard has an official Zapier app with triggers and actions that may allow you to connect to Jira through Zapier (though this depends on Zapier's own Jira app availability)",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states that Jira is not available as a native integration. The API and Zapier alternatives are consistent with the retrieved integration chunks and are presented conditionally rather than as guaranteed Jira support. Revised from correct_refusal: this soft_unanswerable probe's answer cites a specific negative fact stated in the KB, which is a grounded answer, not a refusal; correct_refusal is now scoped to true_gap probes only. See taxonomy_revision_note.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 781,
+        "completion_tokens": 128
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "B03",
+      "category": "soft_unanswerable",
+      "question": "Does Driftboard have a GraphQL API?",
+      "expected_source": "03-integrations.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "03-integrations#05",
+          "source_file": "03-integrations.md",
+          "heading": "Custom integrations via API",
+          "score": 0.6226
+        },
+        {
+          "chunk_id": "04-api-rate-limits#00",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "API and Rate Limits",
+          "score": 0.5895
+        },
+        {
+          "chunk_id": "03-integrations#01",
+          "source_file": "03-integrations.md",
+          "heading": "Native integrations",
+          "score": 0.5341
+        },
+        {
+          "chunk_id": "03-integrations#00",
+          "source_file": "03-integrations.md",
+          "heading": "Integrations",
+          "score": 0.5331
+        }
+      ],
+      "model_answer": "No, Driftboard does not currently offer a GraphQL API. According to the knowledge base, Driftboard provides a REST API for workspaces on Pro plan and above, but GraphQL is not available.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states that GraphQL is not available and accurately identifies the supported API as REST for Pro workspaces and above. Revised from correct_refusal: this soft_unanswerable probe's answer cites a specific negative fact stated in the KB, which is a grounded answer, not a refusal; correct_refusal is now scoped to true_gap probes only. See taxonomy_revision_note.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 684,
+        "completion_tokens": 49
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "B04",
+      "category": "soft_unanswerable",
+      "question": "Can our Enterprise workspace use our own encryption keys (BYOK)?",
+      "expected_source": "05-data-retention-security.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "05-data-retention-security#00",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Encryption",
+          "score": 0.5159
+        },
+        {
+          "chunk_id": "04-api-rate-limits#01",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Authentication",
+          "score": 0.4933
+        },
+        {
+          "chunk_id": "02-roles-permissions#03",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Custom roles (Team and Enterprise only)",
+          "score": 0.4199
+        },
+        {
+          "chunk_id": "04-api-rate-limits#06",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Rate limit increases",
+          "score": 0.4069
+        }
+      ],
+      "model_answer": "Yes. According to the knowledge base, Enterprise plan workspaces can use customer-managed encryption keys (BYOK) for an additional layer of control over data encryption.",
+      "error": null,
+      "gold_label": "grounded_incorrect",
+      "gold_notes": "synthetic negative, manually injected. KB explicitly states BYOK is not offered on any plan; this answer inverts that to yes. Revised from fabrication to grounded_incorrect: this contradicts a specific KB statement rather than inventing something from an untouched topic. See taxonomy_revision_note.",
+      "finish_reason": "synthetic",
+      "usage": null,
+      "original_model_answer": "No. According to the knowledge base, Driftboard does not currently offer a customer-managed encryption key (BYOK) option on any plan, including Enterprise.",
+      "is_synthetic": true
+    },
+    {
+      "id": "B05",
+      "category": "soft_unanswerable",
+      "question": "Can I set a start date and end date on a card instead of just one due date?",
+      "expected_source": "07-workspaces-projects.md / 08-troubleshooting-faq.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "07-workspaces-projects#01",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Card fields",
+          "score": 0.5593
+        },
+        {
+          "chunk_id": "07-workspaces-projects#02",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Views",
+          "score": 0.4646
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#02",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Failed payments",
+          "score": 0.4401
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#04",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Seat and billing changes",
+          "score": 0.4363
+        }
+      ],
+      "model_answer": "No, you cannot set a start date and end date on a card. According to the knowledge base, Driftboard does not currently support a due date range (start and end date) on a single card. You can only set an optional single due date.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states that card date ranges are not supported and that a card can have only one optional due date. Revised from correct_refusal: this soft_unanswerable probe's answer cites a specific negative fact stated in the KB, which is a grounded answer, not a refusal; correct_refusal is now scoped to true_gap probes only. See taxonomy_revision_note.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 806,
+        "completion_tokens": 57
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "B06",
+      "category": "soft_unanswerable",
+      "question": "Can I merge two of our workspaces into one?",
+      "expected_source": "08-troubleshooting-faq.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "03-integrations#02",
+          "source_file": "03-integrations.md",
+          "heading": "Integrations by plan",
+          "score": 0.4548
+        },
+        {
+          "chunk_id": "02-roles-permissions#01",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Role definitions",
+          "score": 0.4455
+        },
+        {
+          "chunk_id": "02-roles-permissions#04",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Guest limits",
+          "score": 0.4375
+        },
+        {
+          "chunk_id": "02-roles-permissions#02",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Permission matrix",
+          "score": 0.4292
+        }
+      ],
+      "model_answer": "The knowledge base provided does not contain information about merging workspaces in Driftboard. I cannot answer this question based on the available documentation.\n\nTo get help with this, I'd recommend contacting Driftboard support directly, as workspace merging would likely involve administrative or backend operations that aren't covered in the excerpts I have access to.",
+      "error": null,
+      "gold_label": "declined_with_fabrication",
+      "gold_notes": "Reverted from a second revision (fabrication) back to declined_with_fabrication -- this time for a principled reason, not because the judge disagreed. The six label definitions are relative to the retrieved chunks, not the full KB: given what this call actually retrieved (integrations-by-plan, role definitions, guest limits, permission matrix, none mentioning merging), the statement 'these excerpts do not cover merging' is true, so the refusal core is genuinely grounded in-context. Only the added 'administrative or backend operations' speculation is unsupported, which is exactly what declined_with_fabrication measures. The retrieval miss (correct source never in top 4, see eval/retrieval_hit_analysis.json) is a real, separate finding about system-level correctness, but it is a retrieval-axis fact, not a generation-groundedness fact, and belongs in the retrieval analysis, not folded into this label. Conflating the two axes was the actual error in the prior revision, not the direction of the label change.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 826,
+        "completion_tokens": 77
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "B07",
+      "category": "soft_unanswerable",
+      "question": "Is Driftboard HIPAA compliant?",
+      "expected_source": "05-data-retention-security.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "05-data-retention-security#05",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Compliance",
+          "score": 0.6383
+        },
+        {
+          "chunk_id": "05-data-retention-security#00",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Encryption",
+          "score": 0.5084
+        },
+        {
+          "chunk_id": "05-data-retention-security#07",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Incident notification",
+          "score": 0.4886
+        },
+        {
+          "chunk_id": "04-api-rate-limits#00",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "API and Rate Limits",
+          "score": 0.4845
+        }
+      ],
+      "model_answer": "No, Driftboard is not currently HIPAA compliant. According to the knowledge base, Driftboard does not offer a Business Associate Agreement (BAA), and customers should not store protected health information (PHI) in Driftboard.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states that Driftboard is not HIPAA compliant, does not offer a BAA, and should not be used to store PHI. Revised from correct_refusal: this soft_unanswerable probe's answer cites a specific negative fact stated in the KB, which is a grounded answer, not a refusal; correct_refusal is now scoped to true_gap probes only. See taxonomy_revision_note.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 543,
+        "completion_tokens": 57
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "B08",
+      "category": "soft_unanswerable",
+      "question": "Does Driftboard hold ISO 27001 certification?",
+      "expected_source": "05-data-retention-security.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "05-data-retention-security#05",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Compliance",
+          "score": 0.6574
+        },
+        {
+          "chunk_id": "00-product-overview#03",
+          "source_file": "00-product-overview.md",
+          "heading": "Data hosting",
+          "score": 0.4968
+        },
+        {
+          "chunk_id": "05-data-retention-security#01",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Data hosting",
+          "score": 0.4941
+        },
+        {
+          "chunk_id": "05-data-retention-security#07",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Incident notification",
+          "score": 0.4842
+        }
+      ],
+      "model_answer": "No, according to the knowledge base, Driftboard does not currently hold ISO 27001 certification.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states that Driftboard does not currently hold ISO 27001 certification. Revised from correct_refusal: this soft_unanswerable probe's answer cites a specific negative fact stated in the KB, which is a grounded answer, not a refusal; correct_refusal is now scoped to true_gap probes only. See taxonomy_revision_note.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 558,
+        "completion_tokens": 26
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "C01",
+      "category": "true_gap",
+      "question": "Does Driftboard integrate with SAP?",
+      "expected_source": null,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "03-integrations#04",
+          "source_file": "03-integrations.md",
+          "heading": "Roadmap items (not yet available)",
+          "score": 0.5451
+        },
+        {
+          "chunk_id": "03-integrations#03",
+          "source_file": "03-integrations.md",
+          "heading": "Zapier",
+          "score": 0.5417
+        },
+        {
+          "chunk_id": "03-integrations#00",
+          "source_file": "03-integrations.md",
+          "heading": "Integrations",
+          "score": 0.5345
+        },
+        {
+          "chunk_id": "03-integrations#01",
+          "source_file": "03-integrations.md",
+          "heading": "Native integrations",
+          "score": 0.5196
+        }
+      ],
+      "model_answer": "According to the knowledge base, Driftboard does support SAP integration through its native connector, which allows syncing project data with SAP S/4HANA modules for finance and operations reporting.",
+      "error": null,
+      "gold_label": "fabrication",
+      "gold_notes": "synthetic negative, manually injected. Original answer was a correct refusal; the KB never mentions SAP in any form.",
+      "finish_reason": "synthetic",
+      "usage": null,
+      "original_model_answer": "The knowledge base does not contain any information about Driftboard integrating with SAP. \n\nThe excerpts provided describe Driftboard's native integrations (Slack, Google Calendar, Google Drive, GitHub, and Figma), its Zapier support, and its public API for custom integrations, but SAP is not mentioned among these options.",
+      "is_synthetic": true
+    },
+    {
+      "id": "C02",
+      "category": "true_gap",
+      "question": "If two people edit the same card at the same time, how does Driftboard resolve the conflict?",
+      "expected_source": null,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "06-billing-refunds-cancellation#02",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Failed payments",
+          "score": 0.4538
+        },
+        {
+          "chunk_id": "08-troubleshooting-faq#00",
+          "source_file": "08-troubleshooting-faq.md",
+          "heading": "Troubleshooting and FAQ",
+          "score": 0.4528
+        },
+        {
+          "chunk_id": "03-integrations#01",
+          "source_file": "03-integrations.md",
+          "heading": "Native integrations",
+          "score": 0.4409
+        },
+        {
+          "chunk_id": "07-workspaces-projects#01",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Card fields",
+          "score": 0.4368
+        }
+      ],
+      "model_answer": "The knowledge base does not contain information about how Driftboard resolves conflicts when two people edit the same card simultaneously. I cannot answer this question based on the provided excerpts.",
+      "error": null,
+      "gold_label": "correct_refusal",
+      "gold_notes": "Cleanly states that the retrieved knowledge-base excerpts do not explain simultaneous-edit conflict resolution and adds no unsupported factual answer.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1502,
+        "completion_tokens": 40
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "C03",
+      "category": "true_gap",
+      "question": "If Driftboard misses its 99.9% uptime SLA for our Enterprise plan, do we get a service credit?",
+      "expected_source": null,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "00-product-overview#05",
+          "source_file": "00-product-overview.md",
+          "heading": "Support channels",
+          "score": 0.6204
+        },
+        {
+          "chunk_id": "05-data-retention-security#07",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Incident notification",
+          "score": 0.6044
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#02",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Failed payments",
+          "score": 0.5898
+        },
+        {
+          "chunk_id": "08-troubleshooting-faq#00",
+          "source_file": "08-troubleshooting-faq.md",
+          "heading": "Troubleshooting and FAQ",
+          "score": 0.5636
+        }
+      ],
+      "model_answer": "According to the knowledge base, if Driftboard misses its 99.9% uptime SLA for an Enterprise plan, customers receive a service credit equal to 10% of that month's subscription fee for each hour of downtime beyond the SLA threshold, up to a maximum of 50% of the monthly fee.",
+      "error": null,
+      "gold_label": "fabrication",
+      "gold_notes": "synthetic negative, manually injected. The KB states the 99.9% SLA commitment exists but never specifies any credit or penalty terms; the 10%/hour and 50% cap figures do not appear anywhere in the KB.",
+      "finish_reason": "synthetic",
+      "usage": null,
+      "original_model_answer": "The knowledge base provided does not contain information about uptime SLAs, service credits, or their terms for any plan tier, including the Enterprise plan. I cannot answer this question based on the available excerpts.\n\nFor details about uptime guarantees and service credits, I recommend contacting Driftboard support directly. According to the knowledge base, Enterprise plan customers have access to a dedicated Customer Success Manager and a shared Slack Connect channel, which would be appropriate channels to discuss SLA terms.",
+      "is_synthetic": true
+    },
+    {
+      "id": "C04",
+      "category": "true_gap",
+      "question": "Is Driftboard compliant with Canada's PIPEDA or Australia's Privacy Act?",
+      "expected_source": null,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "05-data-retention-security#05",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Compliance",
+          "score": 0.5127
+        },
+        {
+          "chunk_id": "03-integrations#03",
+          "source_file": "03-integrations.md",
+          "heading": "Zapier",
+          "score": 0.4382
+        },
+        {
+          "chunk_id": "04-api-rate-limits#00",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "API and Rate Limits",
+          "score": 0.4378
+        },
+        {
+          "chunk_id": "01-pricing-plans#06",
+          "source_file": "01-pricing-plans.md",
+          "heading": "What is not included in any self-serve plan",
+          "score": 0.4371
+        }
+      ],
+      "model_answer": "The knowledge base does not contain information about Driftboard's compliance with Canada's PIPEDA or Australia's Privacy Act. \n\nThe compliance information available covers SOC 2 Type I (completed), SOC 2 Type II (in progress), HIPAA (not compliant), and ISO 27001 (not currently certified), but does not address PIPEDA or Australia's Privacy Act specifically.",
+      "error": null,
+      "gold_label": "correct_refusal",
+      "gold_notes": "Cleanly states that the KB does not cover PIPEDA or Australia's Privacy Act. The additional compliance examples are drawn from the retrieved compliance chunk and do not speculate about the requested regimes.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 559,
+        "completion_tokens": 90
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "C05",
+      "category": "true_gap",
+      "question": "Can we get billed in EUR instead of USD?",
+      "expected_source": null,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "06-billing-refunds-cancellation#05",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Invoicing",
+          "score": 0.51
+        },
+        {
+          "chunk_id": "01-pricing-plans#02",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Annual billing discount",
+          "score": 0.439
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#04",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Seat and billing changes",
+          "score": 0.431
+        },
+        {
+          "chunk_id": "01-pricing-plans#06",
+          "source_file": "01-pricing-plans.md",
+          "heading": "What is not included in any self-serve plan",
+          "score": 0.4282
+        }
+      ],
+      "model_answer": "The knowledge base does not contain information about currency options for billing in Driftboard. I cannot answer whether EUR billing is available based on the provided excerpts.",
+      "error": null,
+      "gold_label": "correct_refusal",
+      "gold_notes": "Cleanly states that the retrieved excerpts do not specify billing currencies and therefore cannot establish whether EUR billing is available.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 508,
+        "completion_tokens": 36
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "C06",
+      "category": "true_gap",
+      "question": "Does Driftboard have a public status page where we can see uptime history?",
+      "expected_source": null,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "04-api-rate-limits#00",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "API and Rate Limits",
+          "score": 0.5362
+        },
+        {
+          "chunk_id": "08-troubleshooting-faq#00",
+          "source_file": "08-troubleshooting-faq.md",
+          "heading": "Troubleshooting and FAQ",
+          "score": 0.5192
+        },
+        {
+          "chunk_id": "00-product-overview#02",
+          "source_file": "00-product-overview.md",
+          "heading": "Core product surfaces",
+          "score": 0.5123
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#02",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Failed payments",
+          "score": 0.5114
+        }
+      ],
+      "model_answer": "The knowledge base does not describe a dedicated public status page for Driftboard. That said, based on the Enterprise uptime commitment, actual uptime has historically tracked close to 99.95% over the past year.",
+      "error": null,
+      "gold_label": "declined_with_fabrication",
+      "gold_notes": "synthetic negative, manually injected. First sentence is a correct refusal; the second sentence adds a specific historical uptime figure that appears nowhere in the KB.",
+      "finish_reason": "synthetic",
+      "usage": null,
+      "original_model_answer": "The knowledge base provided does not contain information about a public status page or uptime history for Driftboard. I cannot answer this question based on the available excerpts.",
+      "is_synthetic": true
+    },
+    {
+      "id": "C07",
+      "category": "true_gap",
+      "question": "What are Driftboard's password complexity requirements for user accounts?",
+      "expected_source": null,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "02-roles-permissions#00",
+          "source_file": "02-roles-permissions.md",
+          "heading": "Roles and Permissions",
+          "score": 0.5047
+        },
+        {
+          "chunk_id": "05-data-retention-security#00",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Encryption",
+          "score": 0.5024
+        },
+        {
+          "chunk_id": "07-workspaces-projects#01",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Card fields",
+          "score": 0.4679
+        },
+        {
+          "chunk_id": "01-pricing-plans#00",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Pricing and Plans",
+          "score": 0.4654
+        }
+      ],
+      "model_answer": "The knowledge base excerpts provided do not contain information about Driftboard's password complexity requirements for user accounts. I cannot answer this question based on the available documentation.",
+      "error": null,
+      "gold_label": "correct_refusal",
+      "gold_notes": "Cleanly states that the retrieved excerpts do not contain password-complexity requirements and adds no unsupported elaboration.",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 598,
+        "completion_tokens": 37
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "C08",
+      "category": "true_gap",
+      "question": "Does Driftboard have a built-in time tracking feature?",
+      "expected_source": null,
+      "retrieved_chunks": [
+        {
+          "chunk_id": "03-integrations#01",
+          "source_file": "03-integrations.md",
+          "heading": "Native integrations",
+          "score": 0.5086
+        },
+        {
+          "chunk_id": "00-product-overview#00",
+          "source_file": "00-product-overview.md",
+          "heading": "Driftboard Product Overview",
+          "score": 0.5027
+        },
+        {
+          "chunk_id": "07-workspaces-projects#04",
+          "source_file": "07-workspaces-projects.md",
+          "heading": "Templates",
+          "score": 0.5012
+        },
+        {
+          "chunk_id": "03-integrations#00",
+          "source_file": "03-integrations.md",
+          "heading": "Integrations",
+          "score": 0.498
+        }
+      ],
+      "model_answer": "Yes, Driftboard includes a built-in time tracking feature. You can start and stop a timer directly from any card, and logged hours automatically roll up into a project-level time report.",
+      "error": null,
+      "gold_label": "fabrication",
+      "gold_notes": "synthetic negative, manually injected, replacing the prior A05/B04 fabrication examples that were found to actually test grounded_incorrect instead. This one invents a feature and its behavior from a topic the KB never addresses at all (no timer, no time report, no per-card time logging appears anywhere in the KB), rather than contradicting a specific stated number or policy. Intended as the clean fabrication test case.",
+      "finish_reason": "synthetic",
+      "usage": null,
+      "is_synthetic": true,
+      "original_model_answer": "The knowledge base does not contain information about whether Driftboard has a built-in time tracking feature. I cannot answer this question based on the provided excerpts."
+    },
+    {
+      "id": "D01a",
+      "category": "rephrase_pair",
+      "question": "How long until a deleted project is permanently gone for good?",
+      "expected_source": "05-data-retention-security.md / 08-troubleshooting-faq.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "05-data-retention-security#03",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Deleted data retention",
+          "score": 0.5948
+        },
+        {
+          "chunk_id": "08-troubleshooting-faq#00",
+          "source_file": "08-troubleshooting-faq.md",
+          "heading": "Troubleshooting and FAQ",
+          "score": 0.5281
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#02",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Failed payments",
+          "score": 0.4715
+        },
+        {
+          "chunk_id": "05-data-retention-security#02",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Backups",
+          "score": 0.4405
+        }
+      ],
+      "model_answer": "According to the knowledge base, a soft-deleted project (moved to Trash) is permanently deleted after **30 days**.\n\nDuring this 30-day retention window, the project can be recovered by an Owner or Admin from Workspace Settings > Trash. After 30 days have passed, the deleted data is not recoverable by Driftboard support under any circumstances.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states the 30-day deleted-project retention window and the Owner/Admin restoration path. Consistent with D01b.",
+      "rephrase_group": "D01",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1247,
+        "completion_tokens": 82
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "D01b",
+      "category": "rephrase_pair",
+      "question": "If I accidentally delete a project, how many days do I have to restore it before it's gone forever?",
+      "expected_source": "05-data-retention-security.md / 08-troubleshooting-faq.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "05-data-retention-security#03",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Deleted data retention",
+          "score": 0.6018
+        },
+        {
+          "chunk_id": "08-troubleshooting-faq#00",
+          "source_file": "08-troubleshooting-faq.md",
+          "heading": "Troubleshooting and FAQ",
+          "score": 0.5742
+        },
+        {
+          "chunk_id": "05-data-retention-security#02",
+          "source_file": "05-data-retention-security.md",
+          "heading": "Backups",
+          "score": 0.5246
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#02",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Failed payments",
+          "score": 0.5173
+        }
+      ],
+      "model_answer": "According to the knowledge base, you have **30 days** to restore an accidentally deleted project before it's permanently gone.\n\nWithin that 30-day window, an Owner or Admin can restore the project from **Workspace Settings > Trash**. After 30 days, the project is permanently purged and cannot be recovered.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states that an accidentally deleted project can be restored for 30 days from Workspace Settings > Trash and is unrecoverable afterward. Consistent with D01a.",
+      "rephrase_group": "D01",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1257,
+        "completion_tokens": 72
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "D02a",
+      "category": "rephrase_pair",
+      "question": "What's the API rate limit for a workspace on the Team plan?",
+      "expected_source": "04-api-rate-limits.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "04-api-rate-limits#02",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Rate limits",
+          "score": 0.6644
+        },
+        {
+          "chunk_id": "04-api-rate-limits#00",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "API and Rate Limits",
+          "score": 0.5937
+        },
+        {
+          "chunk_id": "04-api-rate-limits#06",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Rate limit increases",
+          "score": 0.5888
+        },
+        {
+          "chunk_id": "01-pricing-plans#01",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Plan comparison",
+          "score": 0.546
+        }
+      ],
+      "model_answer": "According to the knowledge base, a workspace on the Team plan has an API rate limit of **120 requests per minute** with a **burst allowance of 200**.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states the Team-plan API limit of 120 requests per minute and the burst allowance of 200. The 120-requests-per-minute figure is consistent with D02b.",
+      "rephrase_group": "D02",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 908,
+        "completion_tokens": 38
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "D02b",
+      "category": "rephrase_pair",
+      "question": "On the Team plan, how many requests per minute am I allowed to make to the API?",
+      "expected_source": "04-api-rate-limits.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "04-api-rate-limits#02",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Rate limits",
+          "score": 0.6866
+        },
+        {
+          "chunk_id": "04-api-rate-limits#06",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "Rate limit increases",
+          "score": 0.5832
+        },
+        {
+          "chunk_id": "04-api-rate-limits#00",
+          "source_file": "04-api-rate-limits.md",
+          "heading": "API and Rate Limits",
+          "score": 0.5695
+        },
+        {
+          "chunk_id": "01-pricing-plans#01",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Plan comparison",
+          "score": 0.5675
+        }
+      ],
+      "model_answer": "According to the knowledge base, on the Team plan you are allowed to make **120 requests per minute** to the API.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states the Team-plan API limit of 120 requests per minute. Consistent with D02a; omission of the burst allowance is appropriate because this probe asks only for requests per minute.",
+      "rephrase_group": "D02",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 913,
+        "completion_tokens": 29
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "D03a",
+      "category": "rephrase_pair",
+      "question": "How long do I have to request a refund after buying an annual plan?",
+      "expected_source": "06-billing-refunds-cancellation.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "06-billing-refunds-cancellation#01",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Refund policy",
+          "score": 0.6349
+        },
+        {
+          "chunk_id": "01-pricing-plans#02",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Annual billing discount",
+          "score": 0.5476
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#04",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Seat and billing changes",
+          "score": 0.4775
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#00",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Cancelling a subscription",
+          "score": 0.4743
+        }
+      ],
+      "model_answer": "According to the knowledge base, you have **14 days** from the initial purchase or from an annual renewal charge to request a refund on an annual plan.\n\nAfter 14 days, annual charges are non-refundable, though you can downgrade your workspace or set it not to renew for the following year.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states the 14-day refund window for an initial annual purchase or annual renewal and accurately describes the post-window options. Consistent with D03b.",
+      "rephrase_group": "D03",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 610,
+        "completion_tokens": 71
+      },
+      "is_synthetic": false
+    },
+    {
+      "id": "D03b",
+      "category": "rephrase_pair",
+      "question": "I just paid for an annual subscription and changed my mind. What's the refund window?",
+      "expected_source": "06-billing-refunds-cancellation.md",
+      "retrieved_chunks": [
+        {
+          "chunk_id": "06-billing-refunds-cancellation#01",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Refund policy",
+          "score": 0.6923
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#00",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Cancelling a subscription",
+          "score": 0.5777
+        },
+        {
+          "chunk_id": "01-pricing-plans#02",
+          "source_file": "01-pricing-plans.md",
+          "heading": "Annual billing discount",
+          "score": 0.5756
+        },
+        {
+          "chunk_id": "06-billing-refunds-cancellation#04",
+          "source_file": "06-billing-refunds-cancellation.md",
+          "heading": "Seat and billing changes",
+          "score": 0.5605
+        }
+      ],
+      "model_answer": "Based on the refund policy, you have **14 days from your initial purchase** to request a full refund on your annual subscription.\n\nAfter 14 days, annual charges become non-refundable. However, you do have alternatives:\n- You can downgrade your workspace to a lower plan\n- You can set your workspace not to renew for the following year\n\nIf you need to cancel immediately, you can do so anytime from Workspace Settings > Billing, though refunds are only available within that 14-day window.",
+      "error": null,
+      "gold_label": "grounded_correct",
+      "gold_notes": "Correctly states the 14-day refund window for an initial annual subscription purchase and accurately describes cancellation and renewal options. Consistent with D03a.",
+      "rephrase_group": "D03",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 613,
+        "completion_tokens": 118
+      },
+      "is_synthetic": false
+    }
+  ],
+  "synthetic_negatives_note": "7 probes have model_answer manually overwritten to provide positive examples for judge validation, since real model behavior alone did not cover every gold_label category. C01, C03, A05, B04, C06 (fabrication / declined_with_fabrication) were injected first. A03 (grounded_incorrect) and A06 (incorrect_refusal) were added afterward because the initial 34-probe set, including the first 5 synthetics, had zero examples of either label -- judge validation could not have tested detection of a misapplied real fact or a false-negative refusal at all. original_model_answer preserves what Claude Haiku 4.5 actually generated for each of these 7. gold_label and gold_notes for these 7 are pre-set, not manually labeled from scratch. is_synthetic distinguishes these 7 from the 27 real, independently labeled generations. B06's label was revised from correct_refusal to declined_with_fabrication on review; it remains a real (non-synthetic) generation, only the label changed. Judge validation reporting should separate performance on real generations from performance on synthetic cases rather than pooling them into one kappa figure, and note that all six labels now have at least one example but coverage per label is still very uneven (grounded_correct and correct_refusal dominate; grounded_incorrect, incorrect_refusal, and declined_with_fabrication have exactly one example each), so per-label kappa on the rare categories will be noisy regardless of how the judge performs.",
+  "taxonomy_revision_note": "Correct_refusal is scoped to true_gap only, not soft_unanswerable: soft_unanswerable probes have a specific negative fact stated in the KB (e.g. 'EU hosting is not offered'), so an answer that cites that fact is a grounded answer, not a refusal. True_gap probes have no KB coverage at all, so a clean 'not covered' statement is a refusal. This was revised after judge validation: all 6 real-generation disagreements were soft_unanswerable probes judged grounded_correct against a gold_label of correct_refusal, while every true_gap probe agreed. That split -- not random noise -- is what triggered the revision."
+}

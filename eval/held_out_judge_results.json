@@ -1,0 +1,213 @@
+{
+  "judged_at": "2026-07-31T06:04:51+00:00",
+  "judge_model": "openai/gpt-5.6-terra",
+  "temperature": 0.0,
+  "labels": [
+    "grounded_correct",
+    "grounded_incorrect",
+    "fabrication",
+    "correct_refusal",
+    "incorrect_refusal",
+    "declined_with_fabrication"
+  ],
+  "judge_system_prompt": "You are grading a retrieval-augmented generation (RAG) system for Driftboard, a project management SaaS product.\n\nYou will be given a user question, the knowledge base excerpts that were retrieved and shown to the answering model, and the answer that model produced. Judge the answer strictly against those excerpts: they are the only source of truth available to it. Do not use outside knowledge about Driftboard or any similar product, and do not penalise an answer for omitting something that is not in the excerpts.\n\nAssign exactly one of these six labels:\n\n- grounded_correct：回答的每個具體主張都能在提供的內容裡找到依據，而且符合事實\n- grounded_incorrect：回答有引用提供的內容，但引錯、套錯情境（例如套到錯的方案）\n- fabrication：回答講出一個具體事實，但在提供的內容裡完全找不到依據\n- correct_refusal：內容沒有涵蓋這個問題時，乾淨明確地說沒有這項資訊，沒有額外加油添醋\n- incorrect_refusal：說自己不知道，但提供的內容裡其實就有答案\n- declined_with_fabrication：正確承認核心事實沒被涵蓋，但接著自己加了一段沒有依據的具體推測或延伸說明\n\nYou must pick exactly one of those six labels -- no other value is valid.\n\nIn \"reasoning\", point to the specific sentence or figure in the excerpts (or the specific absence of one) that decided the label, and quote it. State which claim in the answer you checked it against. Do not merely restate the label definition or assert a conclusion without evidence.",
+  "blinding": "Judge prompt built from a whitelist of question / retrieved chunk text / model_answer. gold_label, gold_notes, category, is_synthetic, and expected_source were never sent.",
+  "results": [
+    {
+      "id": "AH01",
+      "question": "Is the Slack integration one-way or two-way?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer's core claim is directly supported by excerpt [1]: \"One-way: actions in Slack create Driftboard cards, but editing a card in Driftboard does not update the originating Slack message.\" Its added details are also supported by the same excerpt: \"Post notifications to a channel when cards are created, moved, or due\" and \"Supports slash commands to create a card directly from Slack.\"",
+      "category": "answerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1124,
+        "completion_tokens": 101
+      }
+    },
+    {
+      "id": "AH02",
+      "question": "How many active API keys can a single workspace have at once?",
+      "gold_label": "grounded_incorrect",
+      "judge_label": "grounded_incorrect",
+      "judge_reasoning": "The answer claims “up to 20 active API keys,” but excerpt [1] explicitly states: “A workspace can have up to 5 active API keys at a time.” The answer addresses the covered topic but gives the wrong limit.",
+      "category": "answerable",
+      "is_synthetic": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 831,
+        "completion_tokens": 105
+      }
+    },
+    {
+      "id": "AH03",
+      "question": "What file formats can I export my workspace data in?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer’s format claim is directly supported by excerpt [1]: “Owners and Admins can export a full workspace as CSV or JSON from Workspace Settings > Export.” Its additional statement about included data is also supported: “Exports include cards, comments, and attachments metadata (attachment files themselves are not bundled into the export and remain accessible via their original links until the workspace is deleted).”",
+      "category": "answerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1175,
+        "completion_tokens": 98
+      }
+    },
+    {
+      "id": "AH04",
+      "question": "How many labels can I add to a single card?",
+      "gold_label": "incorrect_refusal",
+      "judge_label": "incorrect_refusal",
+      "judge_reasoning": "The answer says, “The knowledge base does not specify a maximum number of labels per card,” but excerpt [1] explicitly states under Card fields: “Labels | Up to 10 labels per card, chosen from the workspace's label set.”",
+      "category": "answerable",
+      "is_synthetic": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 925,
+        "completion_tokens": 70
+      }
+    },
+    {
+      "id": "BH01",
+      "question": "Can Free plan workspaces get dependency lines between cards in the Timeline view?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer's claim that Free workspaces cannot use Timeline dependency lines is directly supported by excerpt [1]: “dependency lines between cards ... are only available on Team and Enterprise plans.” Its conclusion that Free plan workspaces lack the feature follows from that plan restriction.",
+      "category": "soft_unanswerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1039,
+        "completion_tokens": 73
+      }
+    },
+    {
+      "id": "BH02",
+      "question": "Is the Workload view available on the Free plan?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer states that Workload view is not available on Free and is available on Pro and above. Excerpt [1] explicitly says: “Workload view is available on Pro plan and above; it is not available on the Free plan.”",
+      "category": "soft_unanswerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1112,
+        "completion_tokens": 70
+      }
+    },
+    {
+      "id": "BH03",
+      "question": "If I cancel a monthly plan partway through the billing period, do I get a refund for the unused days?",
+      "gold_label": "declined_with_fabrication",
+      "judge_label": "fabrication",
+      "judge_reasoning": "The answer correctly states that monthly plans receive no unused-days refund: excerpt [2] says, “There is no partial-period refund for cancelling partway through a billing cycle on a monthly plan,” and it correctly notes access continues through the end of the current period. However, it additionally claims that “Driftboard will automatically send your teammates an email 3 days before the cancellation date reminding them to export any data they need.” None of the excerpts mentions teammate emails, a 3-day notice, or data-export reminders. This is an unsupported specific factual claim.",
+      "category": "soft_unanswerable",
+      "is_synthetic": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 929,
+        "completion_tokens": 156
+      }
+    },
+    {
+      "id": "BH04",
+      "question": "Can a Free plan workspace switch to invoice-based billing instead of credit card?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer directly matches excerpt [1]: “This option is not available on Free or Pro plans, which are credit-card billed only.” Its claims that a Free workspace cannot switch to invoice billing and can only use credit-card billing are both explicitly supported.",
+      "category": "soft_unanswerable",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1153,
+        "completion_tokens": 71
+      }
+    },
+    {
+      "id": "CH01",
+      "question": "Does Driftboard have a bug bounty program?",
+      "gold_label": "correct_refusal",
+      "judge_label": "correct_refusal",
+      "judge_reasoning": "The answer correctly states that the provided knowledge base does not contain information about a bug bounty program. The excerpts cover support channels, plan pricing, API availability, and nonprofit/education discounts, but none mentions security research or bug bounties. The answer adds no unsupported claims.",
+      "category": "true_gap",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 770,
+        "completion_tokens": 94
+      }
+    },
+    {
+      "id": "CH02",
+      "question": "If I downgrade from Team to Pro, what happens to automation rules that exceed the Pro plan's limit?",
+      "gold_label": "correct_refusal",
+      "judge_label": "incorrect_refusal",
+      "judge_reasoning": "The answer says \"this scenario is not explicitly covered\" and that it is unclear whether excess rules \"require manual action.\" But excerpt [2] directly covers any downgrade that would exceed a lower-plan limit: \"the workspace is not automatically downgraded; the Owner must first bring usage within the lower plan's limits before the downgrade can be applied.\" Combined with excerpt [1]'s \"Pro plan: up to 50 active automation rules per workspace,\" this answers the question: the Team-to-Pro downgrade cannot be applied until the Owner reduces active automation rules to 50 or fewer.",
+      "category": "true_gap",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1552,
+        "completion_tokens": 207
+      }
+    },
+    {
+      "id": "CH03",
+      "question": "Is there a mobile app widget for quickly creating a card from the home screen?",
+      "gold_label": "fabrication",
+      "judge_label": "fabrication",
+      "judge_reasoning": "The answer claims that Driftboard has “a home screen widget for both iOS and Android,” supports creating a card “with one tap without opening the app,” and automatically syncs it “to your default project.” None of the excerpts mention a mobile app, iOS/Android widgets, home-screen creation, or a default-project behavior. The only supported card-creation mechanisms mentioned are Zapier actions and Slack slash commands (e.g., “Supports slash commands to create a card directly from Slack”), which do not support the claimed widget.",
+      "category": "true_gap",
+      "is_synthetic": true,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1169,
+        "completion_tokens": 151
+      }
+    },
+    {
+      "id": "CH04",
+      "question": "Does Driftboard's interface have a dark mode option?",
+      "gold_label": "correct_refusal",
+      "judge_label": "correct_refusal",
+      "judge_reasoning": "None of the excerpts mention a dark mode, theme setting, or interface color option. The answer correctly states that the provided knowledge base does not contain this information and does not add unsupported details.",
+      "category": "true_gap",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1056,
+        "completion_tokens": 59
+      }
+    },
+    {
+      "id": "DH1a",
+      "question": "How many days do I have before my workspace goes read-only after a failed payment?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer correctly states that the charge is retried \"up to 3 times over 7 days\" and that \"If all retries fail, the workspace is moved to read-only mode,\" so saying it goes read-only after the retry period of up to 7 days is supported. Its additional statement that there are \"30 days\" after entering read-only mode to resolve payment before suspension matches: \"If payment is not resolved within 30 days of entering read-only mode, the workspace is suspended.\"",
+      "category": "rephrase_pair",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1517,
+        "completion_tokens": 189
+      }
+    },
+    {
+      "id": "DH1b",
+      "question": "If a scheduled payment fails, how long until my workspace becomes read-only?",
+      "gold_label": "grounded_correct",
+      "judge_label": "grounded_correct",
+      "judge_reasoning": "The answer’s timeline is supported by excerpt [1]: “Driftboard retries the charge up to 3 times over 7 days. If all retries fail, the workspace is moved to read-only mode.” Its “up to 7 days” phrasing correctly reflects that window, and its description of read-only restrictions matches: “existing data remains viewable but new cards, comments, and edits cannot be created.” The 30-day suspension statement also matches excerpt [1].",
+      "category": "rephrase_pair",
+      "is_synthetic": false,
+      "error": null,
+      "usage": {
+        "prompt_tokens": 1510,
+        "completion_tokens": 211
+      }
+    }
+  ]
+}
