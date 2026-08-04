@@ -435,6 +435,11 @@ Regenerate the reports to refresh any figure quoted here.
 - **Re-run `chunk.py` and `embed.py` whenever `kb/` changes.** The index is not
   invalidated automatically, and the committed evaluation results correspond to
   the committed index.
+- **`embeddings.npy` is a committed binary.** Git stores a full new copy on every
+  re-embed rather than a diff. That is a deliberate trade-off at this repo size:
+  the file is around 225 KB and is re-embedded rarely, so committing it keeps the
+  evaluation reproducible without an API key, and Git LFS would add setup cost for
+  no practical gain.
 
 ## License
 
